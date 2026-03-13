@@ -1,0 +1,1008 @@
+﻿ID,管理策名,Family,EY案,ACN案,SFT,Full決定,SA決定,Full変更,SA変更,CSF,レイヤー,CIA,実装性,DIFF
+ac-1,方針及び実施手順,AC,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"GV.OC-03, GV.PO-01, GV.PO-02",governance.policy,"c:H, i:H, a:M",0.76,FALSE
+ac-10,同時セッションの制御,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:M",0.51,FALSE
+ac-11,機器のロック,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.policy,"c:H, i:H, a:M",0.57,FALSE
+ac-11.1,パターンによる画面表示の隠蔽,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.endpoint,"c:H, i:H, a:M",0.48,FALSE
+ac-12,セッションの終了,AC,Tier2,Tier2,Tier2,Tier2,Tier3,-,-,,identity.authz,"c:H, i:H, a:M",0.54,FALSE
+ac-12.1,システム利用者が開始したセッションのログアウト,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:H, a:M",0.45,FALSE
+ac-12.2,終了メッセージ,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:H, a:M",0.45,FALSE
+ac-12.3,時間切れ警告メッセージ,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:H, a:M",0.45,FALSE
+ac-14,識別及び認証を行うことなく実行できる機能,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:H, a:M",0.45,FALSE
+ac-16,セキュリティ属性,AC,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,,compute.services,"c:H, i:H, a:M",0.49,FALSE
+ac-16.1,属性の動的関連付け,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.storage,"c:H, i:H, a:M",0.42,FALSE
+ac-16.10,認可された個人による属性の構成,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:H, a:M",0.394,FALSE
+ac-16.2,認可された個人による属性値の変更,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:H, a:M",0.394,FALSE
+ac-16.3,システムによる属性の関連付け,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.storage,"c:H, i:H, a:M",0.42,FALSE
+ac-16.4,認可された個人による属性の関連付け,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.storage,"c:H, i:H, a:M",0.42,FALSE
+ac-16.5,出力されるオブジェクトの属性表示,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:M",0.289,FALSE
+ac-16.6,属性の関連付けの維持,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.storage,"c:H, i:H, a:M",0.42,FALSE
+ac-16.7,一貫性を持つ属性,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:M",0.289,FALSE
+ac-16.8,関連付けの技法及び技術,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:H, a:M",0.394,FALSE
+ac-16.9,属性の再設定 — 変更の仕組み,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:H, a:M",0.394,FALSE
+ac-17,リモートアクセス,AC,Tier1,Tier1,Tier1,Tier1,Tier3,-,-,PR.AA-03,network.perimeter,"c:H, i:H, a:H",0.338,FALSE
+ac-17.1,監視及び制御,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:H, i:H, a:H",0.341,FALSE
+ac-17.10,リモートコマンドの認証,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authn,"c:H, i:H, a:H",0.48,FALSE
+ac-17.2,暗号化を用いた機密性及び完全性の保護,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.perimeter,"c:H, i:H, a:H",0.317,FALSE
+ac-17.3,管理されたアクセス制御ポイント,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.perimeter,"c:H, i:H, a:H",0.317,FALSE
+ac-17.4,特権コマンド及びアクセス,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:H, i:H, a:H",0.341,FALSE
+ac-17.6,設計要件に関する情報の保護,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.268,FALSE
+ac-17.9,接続の切断又は無効化,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.perimeter,"c:H, i:H, a:H",0.317,FALSE
+ac-18,無線アクセス,AC,Tier2,Tier2,Tier2,Tier2,Tier1,-,-,,network.infrastructure,"c:H, i:H, a:M",0.14,FALSE
+ac-18.1,認証及び暗号化,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.infrastructure,"c:H, i:H, a:M",0.146,FALSE
+ac-18.3,無線ネットワーク形成の無効化,AC,Tier3,Tier3,Tier2,Tier3,Tier1,-,-,,compute.endpoint,"c:H, i:H, a:M",0.374,FALSE
+ac-18.4,システム利用者による設定の制限,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.infrastructure,"c:H, i:H, a:M",0.146,FALSE
+ac-18.5,アンテナ及び送信出力レベル,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.infrastructure,"c:H, i:H, a:M",0.146,FALSE
+ac-19,携帯機器のアクセス制御,AC,Tier2,Tier2,Tier1,Tier2,Tier2,-,-,,network.perimeter,"c:H, i:H, a:M",0.338,FALSE
+ac-19.4,機密性「高」の情報に対する制限,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.infrastructure,"c:H, i:H, a:M",0.146,FALSE
+ac-19.5,機器全体又はコンテナベースの暗号化,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.perimeter,"c:H, i:H, a:M",0.317,FALSE
+ac-2,アカウント管理,AC,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"PR.AA-05, DE.CM-03, PR.AA-01",identity.directory,"c:H, i:H, a:H",0.56,FALSE
+ac-2.1,アカウントの自動化された管理,AC,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,identity.authz,"c:H, i:H, a:H",0.54,FALSE
+ac-2.11,使用条件,AC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,identity.authz,"c:H, i:H, a:H",0.45,FALSE
+ac-2.12,特異な使用についてのアカウント監視,AC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,identity.authz,"c:H, i:H, a:H",0.45,FALSE
+ac-2.13,リスクの高い個人アカウントの無効化,AC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,identity.authz,"c:H, i:H, a:H",0.45,FALSE
+ac-2.2,臨時アカウント及び緊急アカウントの自動化された管理,AC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,identity.authz,"c:H, i:H, a:H",0.45,FALSE
+ac-2.3,アカウントの無効化,AC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,identity.authz,"c:H, i:H, a:H",0.45,FALSE
+ac-2.4,自動化された監査活動,AC,Tier1,Tier2,Tier2,Tier2,Tier3,-,-,,compute.services,"c:H, i:H, a:H",0.504,TRUE
+ac-2.5,無操作によるログアウト,AC,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,,compute.services,"c:H, i:H, a:H",0.56,FALSE
+ac-2.6,動的権限管理,AC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,identity.authz,"c:H, i:H, a:H",0.45,FALSE
+ac-2.7,特権利用者アカウント,AC,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,,identity.directory,"c:H, i:H, a:H",0.56,FALSE
+ac-2.8,動的アカウント管理,AC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,identity.authz,"c:H, i:H, a:H",0.45,FALSE
+ac-2.9,共有アカウント及びグループアカウントの使用制限,AC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,identity.authz,"c:H, i:H, a:H",0.45,FALSE
+ac-20,外部システムの使用,AC,Tier1,Tier2,Tier2,Tier2,Tier2,-,-,,external.supply_chain,"c:H, i:H, a:M",0.23,TRUE
+ac-20.1,認可された使用への限定,AC,Tier3,Tier3,Tier2,Tier3,Tier2,-,-,,external.supply_chain,"c:H, i:H, a:M",0.23,FALSE
+ac-20.2,可搬記憶媒体— 使用制限,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.endpoint,"c:H, i:H, a:M",0.42,FALSE
+ac-20.3,組織が所有していない情報システム — 使用制限,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.endpoint,"c:H, i:H, a:M",0.42,FALSE
+ac-20.4,ネットワークアクセス可能な記憶装置 — 使用禁止,AC,Tier3,Tier3,Tier3,Tier3,Tier2,-,Tier3→Tier2,,compute.endpoint,"c:H, i:H, a:M",0.39,FALSE
+ac-20.5,可搬記憶媒体 — 使用禁止,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.endpoint,"c:H, i:H, a:M",0.42,FALSE
+ac-21,情報共有,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:H, a:M",0.45,FALSE
+ac-21.1,自動化された判断の支援,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,human.personnel,"c:H, i:H, a:M",0.42,FALSE
+ac-21.2,情報の検索及び抽出,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:H, a:M",0.45,FALSE
+ac-22,公開可能な情報,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,human.awareness,"c:H, i:H, a:M",0.367,FALSE
+ac-23,データマイニングからの保護,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:H, i:H, a:M",0.42,FALSE
+ac-24,アクセス制御の取り決め,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.AA-05,identity.authz,"c:H, i:H, a:M",0.45,FALSE
+ac-24.1,アクセス認可情報の伝送,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:H, a:M",0.45,FALSE
+ac-24.2,システム利用者又はプロセスの識別情報なし,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:H, a:M",0.45,FALSE
+ac-25,リファレンスモニター,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:M",0.33,FALSE
+ac-3,アクセス制御実施,AC,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,PR.AA-05,identity.authz,"c:H, i:H, a:M",0.6,FALSE
+ac-3.10,アクセス制御の仕組みの監査済みオーバーライド,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:H, i:H, a:M",0.42,FALSE
+ac-3.11,特定の情報の種類へのアクセス制限,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:H, a:M",0.45,FALSE
+ac-3.12,アプリケーションアクセスの通知及び強制,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:H, a:M",0.45,FALSE
+ac-3.13,属性に基づくアクセス制御,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:H, a:M",0.45,FALSE
+ac-3.14,個人のアクセス,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:H, a:M",0.45,FALSE
+ac-3.15,任意及び強制アクセス制御,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:H, a:M",0.45,FALSE
+ac-3.2,２名以上による認可,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:H, i:H, a:M",0.42,FALSE
+ac-3.3,強制アクセス制御,AC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,identity.authz,"c:H, i:H, a:M",0.45,FALSE
+ac-3.4,任意アクセス制御,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:H, a:M",0.45,FALSE
+ac-3.5,セキュリティ関連情報,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:H, a:M",0.45,FALSE
+ac-3.7,役割に基づくアクセス制御,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:H, a:M",0.45,FALSE
+ac-3.8,アクセス認可の失効,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:H, a:M",0.45,FALSE
+ac-3.9,管理された伝送,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:H, a:M",0.45,FALSE
+ac-4,情報フロー実施,AC,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"PR.IR-01, ID.AM-03, ID.AM-04, PR.DS-10",identity.authz,"c:H, i:H, a:M",0.6,FALSE
+ac-4.1,オブジェクトのセキュリティ属性,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.traffic,"c:H, i:H, a:M",0.171,FALSE
+ac-4.10,セキュリティ方針フィルターの有効化及び無効化,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:H, a:M",0.45,FALSE
+ac-4.11,セキュリティ方針フィルターの設定,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:H, a:M",0.45,FALSE
+ac-4.12,データ型の識別子,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.storage,"c:H, i:H, a:M",0.42,FALSE
+ac-4.13,方針関連のサブコンポーネントへの分割,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.traffic,"c:H, i:H, a:M",0.171,FALSE
+ac-4.14,セキュリティ方針フィルターの制約,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.traffic,"c:H, i:H, a:M",0.171,FALSE
+ac-4.15,不許可情報の検知,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.traffic,"c:H, i:H, a:M",0.171,FALSE
+ac-4.17,領域認証,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authn,"c:H, i:H, a:M",0.48,FALSE
+ac-4.19,メタデータの検証,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.traffic,"c:H, i:H, a:M",0.171,FALSE
+ac-4.2,処理領域,AC,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,compute.os,"c:H, i:H, a:M",0.497,FALSE
+ac-4.20,承認されたソリューション,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.traffic,"c:H, i:H, a:M",0.171,FALSE
+ac-4.21,情報フローの物理的又は論理的な分離,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.traffic,"c:H, i:H, a:M",0.171,FALSE
+ac-4.22,アクセス専用,AC,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,compute.os,"c:H, i:H, a:M",0.612,FALSE
+ac-4.23,非公開情報の修正,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.traffic,"c:H, i:H, a:M",0.171,FALSE
+ac-4.24,内部正規化形式,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.traffic,"c:H, i:H, a:M",0.171,FALSE
+ac-4.25,データの無害化,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.traffic,"c:H, i:H, a:M",0.171,FALSE
+ac-4.26,フィルタリング操作の監査,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:H, i:H, a:M",0.341,FALSE
+ac-4.27,冗長かつ独立したフィルタリングの仕組み,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.traffic,"c:H, i:H, a:M",0.171,FALSE
+ac-4.28,線形フィルターパイプライン,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:H, a:M",0.45,FALSE
+ac-4.29,フィルターオーケストレーションエンジン,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.traffic,"c:H, i:H, a:M",0.171,FALSE
+ac-4.3,動的情報フロー制御,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.traffic,"c:H, i:H, a:M",0.171,FALSE
+ac-4.30,複数のプロセスを用いるフィルタリングの機能,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.traffic,"c:H, i:H, a:M",0.171,FALSE
+ac-4.31,不適切なコンテンツの伝送防止,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.traffic,"c:H, i:H, a:M",0.171,FALSE
+ac-4.32,情報伝送のプロセスの要件,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.traffic,"c:H, i:H, a:M",0.171,FALSE
+ac-4.4,暗号化された情報のフロー制御,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.traffic,"c:H, i:H, a:M",0.171,FALSE
+ac-4.5,埋め込みデータ型,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.traffic,"c:H, i:H, a:M",0.171,FALSE
+ac-4.6,メタデータ,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.traffic,"c:H, i:H, a:M",0.171,FALSE
+ac-4.7,一方向のフロー制御の仕組み,AC,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,compute.os,"c:H, i:H, a:M",0.497,FALSE
+ac-4.8,セキュリティ方針フィルター,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.perimeter,"c:H, i:H, a:M",0.317,FALSE
+ac-4.9,職員の目視による点検,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:H, i:H, a:M",0.341,FALSE
+ac-5,職務の分離,AC,Tier2,Tier1,Tier1,Tier1,Tier1,-,-,,governance.process,"c:H, i:H, a:M",0.56,TRUE
+ac-6,最小権限,AC,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,PR.AA-05,governance.process,"c:H, i:H, a:L",0.56,FALSE
+ac-6.1,セキュリティ機能へのアクセスの許可,AC,Tier2,Tier1,Tier1,Tier1,Tier1,-,-,,identity.authz,"c:H, i:H, a:L",0.6,TRUE
+ac-6.10,非特権利用者による特権機能の実行禁止,AC,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,identity.authz,"c:H, i:H, a:L",0.54,FALSE
+ac-6.2,非セキュリティ機能へのアクセスの禁止,AC,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,identity.authz,"c:H, i:H, a:L",0.54,FALSE
+ac-6.3,特定のセキュリティ機能へのネットワークアクセス,AC,Tier1,Tier2,Tier2,Tier2,Tier2,-,-,,identity.authz,"c:H, i:H, a:L",0.54,TRUE
+ac-6.4,処理領域の分離,AC,Tier1,Tier2,Tier2,Tier2,Tier2,-,-,,governance.process,"c:H, i:H, a:L",0.504,TRUE
+ac-6.5,特権アカウント,AC,Tier2,Tier1,Tier1,Tier1,Tier1,-,-,,identity.authz,"c:H, i:H, a:L",0.6,TRUE
+ac-6.6,組織外のシステム利用者による特権アクセス,AC,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,identity.authz,"c:H, i:H, a:L",0.54,FALSE
+ac-6.7,利用者権限の見直し,AC,Tier2,Tier1,Tier1,Tier1,Tier1,-,-,,identity.authz,"c:H, i:H, a:L",0.6,TRUE
+ac-6.8,コード実行の権限レベル,AC,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,,application.custom,"c:H, i:H, a:L",0.44,FALSE
+ac-6.9,特権機能の実行ログ,AC,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,compute.services,"c:H, i:H, a:L",0.504,FALSE
+ac-7,ログイン試行の失敗,AC,Tier2,Tier1,Tier1,Tier1,Tier1,-,-,,application.custom,"c:H, i:H, a:M",0.44,TRUE
+ac-7.2,携帯機器からの抹消又は消去,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.endpoint,"c:H, i:H, a:M",0.48,FALSE
+ac-7.3,生体認証の試行の制限,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:M",0.33,FALSE
+ac-7.4,代替の認証方法の使用,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:M",0.33,FALSE
+ac-8,情報システムの使用に関する注意事項の通知,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:H, i:H, a:M",0.42,FALSE
+ac-9,前回のログインの通知,AC,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,compute.services,"c:H, i:H, a:M",0.504,FALSE
+ac-9.1,ログインの失敗,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:H, i:H, a:M",0.42,FALSE
+ac-9.2,ログインの成功及び失敗,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:H, i:H, a:M",0.42,FALSE
+ac-9.3,アカウント変更の通知,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:H, i:H, a:M",0.42,FALSE
+ac-9.4,追加的なログイン情報,AC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:H, i:H, a:M",0.42,FALSE
+at-1,方針及び実施手順,AT,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"GV.OC-03, GV.PO-01, GV.RR-04, GV.PO-02",governance.policy,"c:L, i:M, a:L",0.712,FALSE
+at-2,リテラシー教育及び意識啓発,AT,Tier3,Tier1,Tier1,Tier1,Tier1,Tier3→Tier1,-,"GV.RR-04, PR.AT-01",governance.process,"c:L, i:M, a:L",0.525,TRUE
+at-2.1,実践的な演習,AT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:L, i:M, a:L",0.394,FALSE
+at-2.2,インサイダー脅威,AT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:L, i:M, a:L",0.394,FALSE
+at-2.3,ソーシャルエンジニアリング及びマイニング,AT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:L, i:M, a:L",0.394,FALSE
+at-2.4,不審な通信及び異常動作,AT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:L, i:M, a:L",0.394,FALSE
+at-2.5,高度持続的脅威（APT）,AT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:L, i:M, a:L",0.394,FALSE
+at-2.6,サイバー脅威の情勢,AT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:L, i:M, a:L",0.394,FALSE
+at-3,役割に応じた教育,AT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"PR.AT-02, GV.RR-04, PR.AT-01",governance.process,"c:L, i:M, a:L",0.42,FALSE
+at-3.1,環境管理策,AT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:L, i:M, a:L",0.478,FALSE
+at-3.2,物理的管理策,AT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:L, i:M, a:L",0.478,FALSE
+at-3.3,実践的な演習,AT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:L, i:M, a:L",0.394,FALSE
+at-3.5,個人情報の取扱い,AT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:L, i:M, a:L",0.394,FALSE
+at-4,教育の記録,AT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:L, i:M, a:L",0.394,FALSE
+at-6,教育のフィードバック,AT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"PR.AT-02, PR.AT-01",governance.process,"c:L, i:M, a:L",0.394,FALSE
+au-1,方針及び実施手順,AU,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"GV.OC-03, GV.PO-01, GV.PO-02",compute.services,"c:M, i:H, a:M",0.525,FALSE
+au-10,否認防止,AU,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,compute.services,"c:M, i:H, a:M",0.472,FALSE
+au-10.1,識別情報との関連性,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.42,FALSE
+au-10.2,情報作成者の識別情報の関連付けの確認,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.42,FALSE
+au-10.3,証拠保全,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.367,FALSE
+au-10.4,情報レビュー担当者の識別情報の関連付けの確認,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.42,FALSE
+au-11,監査ログの保持,AU,Tier3,Tier1,Tier1,Tier1,Tier1,Tier3→Tier1,-,,compute.services,"c:M, i:H, a:M",0.49,TRUE
+au-11.1,長期間の検索手法,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.367,FALSE
+au-12,監査ログ生成,AU,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"PR.PS-04, DE.CM-03",compute.services,"c:M, i:H, a:M",0.56,FALSE
+au-12.1,システム全体の時間相関のある監査ログ,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:H, a:M",0.478,FALSE
+au-12.2,標準化された形式,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:H, a:M",0.446,FALSE
+au-12.3,許可された個人による変更,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.309,FALSE
+au-12.4,個人情報の問合せのパラメーターの監査,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.42,FALSE
+au-13,情報開示の監視,AU,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,DE.CM-03,compute.services,"c:M, i:H, a:M",0.441,FALSE
+au-13.1,自動化された仕組みの使用,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.367,FALSE
+au-13.2,監視対象サイトの見直し,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.367,FALSE
+au-13.3,認可されていない情報の複製,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.367,FALSE
+au-14,セッション監査,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.42,FALSE
+au-14.1,システム起動時,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.42,FALSE
+au-14.3,リモートでの閲覧及び聴取,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.42,FALSE
+au-16,組織の横断的な監査ログ取得,AU,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,compute.services,"c:M, i:H, a:M",0.441,FALSE
+au-16.1,識別情報の保持,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.42,FALSE
+au-16.2,監査情報の共有,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.367,FALSE
+au-16.3,非関連性,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.367,FALSE
+au-2,イベントログ取得,AU,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,PR.PS-04,compute.services,"c:M, i:H, a:L",0.525,FALSE
+au-3,監査ログの内容,AU,Tier2,Tier1,Tier1,Tier1,Tier1,-,-,PR.PS-04,compute.services,"c:M, i:H, a:M",0.56,TRUE
+au-3.1,追加の監査情報,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.367,FALSE
+au-3.3,個人情報要素の制限,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.367,FALSE
+au-4,監査ログの記憶容量,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"PR.PS-04, PR.IR-04",compute.services,"c:M, i:H, a:M",0.367,FALSE
+au-4.1,代替の記憶媒体,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.394,FALSE
+au-5,監査ログ取得プロセスの障害への対応,AU,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,PR.PS-04,compute.services,"c:M, i:H, a:M",0.472,FALSE
+au-5.1,記憶容量に関する通知,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.367,FALSE
+au-5.2,リアルタイム通知,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.394,FALSE
+au-5.3,調整可能なトラフィック量の閾値,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.infrastructure,"c:M, i:H, a:M",0.146,FALSE
+au-5.4,障害時のシステム停止,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.394,FALSE
+au-5.5,代替の監査ログ取得機能,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.394,FALSE
+au-6,監査ログの点検、分析及び報告,AU,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"RS.AN-03, DE.CM-06, DE.AE-03, PR.PS-04, DE.AE-06, RS.AN-07, DE.AE-02, DE.CM-03, DE.CM-01",compute.services,"c:M, i:H, a:L",0.49,FALSE
+au-6.1,自動化されたプロセス統合,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:L",0.394,FALSE
+au-6.3,監査ログリポジトリの関連付け,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:L",0.394,FALSE
+au-6.4,一元的な確認及び分析,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:L",0.394,FALSE
+au-6.5,監査ログの統合分析,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:L",0.394,FALSE
+au-6.6,物理的監視との相関,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:H, a:L",0.51,FALSE
+au-6.7,許可される操作,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:L",0.42,FALSE
+au-6.8,特権コマンドの全文分析,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:L",0.367,FALSE
+au-6.9,非技術的情報源から得られた情報との相関,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:L",0.367,FALSE
+au-7,監査ログの要約及びレポート生成,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.394,FALSE
+au-7.1,自動処理,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.394,FALSE
+au-8,タイムスタンプ,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.394,FALSE
+au-9,監査情報の保護,AU,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,,compute.services,"c:M, i:H, a:M",0.56,FALSE
+au-9.1,ハードウェアを利用した1回だけ書き込み可能な記憶媒体,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.367,FALSE
+au-9.2,物理的に異なる情報システム又は情報システム構成品への保存,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.394,FALSE
+au-9.3,暗号化による保護,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.367,FALSE
+au-9.4,特権利用者の一部によるアクセス,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.42,FALSE
+au-9.5,２名以上による認可,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.42,FALSE
+au-9.6,読み取り専用アクセス,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.42,FALSE
+au-9.7,異なるＯＳが動作する情報システム構成品への保存,AU,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.394,FALSE
+ca-1,方針及び実施手順,CA,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"GV.OC-03, GV.PO-01, GV.PO-02",governance.policy,"c:M, i:H, a:M",0.712,FALSE
+ca-2,管理策評価,CA,Tier2,Tier1,Tier1,Tier1,Tier1,-,-,"ID.IM-03, ID.RA-05, ID.IM-02, ID.IM-01, ID.RA-01",compute.os,"c:M, i:H, a:M",0.637,TRUE
+ca-2.1,独立性を有する評価者,CA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+ca-2.2,詳細の評価,CA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+ca-2.3,外部組織からの結果の活用,CA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+ca-3,情報交換,CA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,ID.AM-03,network.perimeter,"c:M, i:H, a:M",0.317,FALSE
+ca-3.6,伝送の認可,CA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:M, i:H, a:M",0.45,FALSE
+ca-3.7,推移的情報交換,CA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.perimeter,"c:M, i:H, a:M",0.317,FALSE
+ca-5,実施計画及びマイルストーン,CA,Tier3,Tier1,Tier1,Tier1,Tier1,-,-,"ID.IM-01, ID.RA-01, ID.RA-06",compute.os,"c:M, i:H, a:M",0.637,TRUE
+ca-5.1,正確性及び最新状態の自動化支援,CA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+ca-6,運用承認,CA,Tier3,Tier1,Tier1,Tier1,Tier1,-,-,,compute.os,"c:M, i:H, a:M",0.637,TRUE
+ca-6.1,共同の運用承認 — 組織内,CA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.51,FALSE
+ca-6.2,共同の運用承認 — 組織間,CA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.51,FALSE
+ca-7,継続的監視,CA,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"ID.RA-07, DE.CM-06, ID.IM-03, ID.RA-05, DE.CM-02, DE.AE-02, DE.CM-09, ID.IM-01, DE.CM-03, DE.CM-01, ID.RA-01",compute.services,"c:M, i:H, a:M",0.525,FALSE
+ca-7.1,独立した評価,CA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.394,FALSE
+ca-7.3,傾向分析,CA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.394,FALSE
+ca-7.4,リスク監視,CA,Tier3,Tier1,Tier1,Tier1,Tier1,-,-,,compute.services,"c:M, i:H, a:M",0.525,TRUE
+ca-7.5,一貫性の分析,CA,Tier3,Tier1,Tier1,Tier1,Tier1,-,-,,compute.services,"c:M, i:H, a:M",0.525,TRUE
+ca-7.6,監視の自動化支援,CA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.394,FALSE
+ca-8,侵入試験,CA,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,ID.IM-02,compute.os,"c:M, i:H, a:M",0.574,FALSE
+ca-8.1,独立性を有する侵入試験担当者,CA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+ca-8.2,レッドチーム演習,CA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+ca-8.3,施設への侵入試験,CA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:H, a:M",0.51,FALSE
+ca-9,内部接続,CA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.414,FALSE
+ca-9.1,コンプライアンスチェック,CA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+cm-1,方針及び実施手順,CM,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"GV.OC-03, PR.PS-01, GV.PO-01, GV.PO-02",governance.policy,"c:M, i:H, a:M",0.712,FALSE
+cm-10,ソフトウェアの仕様制限,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.PS-05,application.custom,"c:M, i:H, a:M",0.309,FALSE
+cm-10.1,オープンソースソフトウェア,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.309,FALSE
+cm-11,利用者がインストールしたソフトウェア,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"PR.PS-05, PR.PS-02",application.custom,"c:M, i:H, a:M",0.309,FALSE
+cm-11.2,特権状態でのソフトウェアのインストール,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:M, i:H, a:M",0.45,FALSE
+cm-11.3,自動化された実施及び監視,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.309,FALSE
+cm-12,情報の場所の特定,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,ID.AM-04,compute.os,"c:M, i:H, a:M",0.51,FALSE
+cm-12.1,情報の場所の特定を支援する自動化されたツール,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:M, i:H, a:M",0.394,FALSE
+cm-13,個人情報処理のマッピング,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,ID.AM-04,data.processing,"c:M, i:H, a:M",0.394,FALSE
+cm-14,電子署名された構成品,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.PS-05,application.custom,"c:M, i:H, a:M",0.289,FALSE
+cm-2,ベースライン構成,CM,Tier1,Tier1,Tier3,Tier1,Tier3,-,-,"PR.PS-01, PR.PS-03, ID.AM-03, PR.PS-02",compute.os,"c:M, i:H, a:M",0.383,FALSE
+cm-2.2,正確性及び最新状態の自動化支援,CM,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,compute.os,"c:M, i:H, a:M",0.574,FALSE
+cm-2.3,過去の構成の保持,CM,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,compute.os,"c:M, i:H, a:M",0.574,FALSE
+cm-2.6,開発環境及びテスト環境,CM,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,compute.os,"c:M, i:H, a:M",0.574,FALSE
+cm-2.7,大きなリスクがある場所の情報システム及び情報システム構成品の構成,CM,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,compute.os,"c:M, i:H, a:M",0.574,FALSE
+cm-3,構成変更管理,CM,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"PR.PS-01, ID.RA-07, PR.PS-03, PR.PS-02, DE.CM-09, DE.CM-03",compute.services,"c:M, i:H, a:M",0.42,FALSE
+cm-3.1,自動化された記録、通知及び変更禁止,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+cm-3.2,変更のテスト、妥当性確認及び記録,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+cm-3.3,自動化された変更の実施,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+cm-3.4,セキュリティに関する代表者,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.policy,"c:M, i:H, a:M",0.534,FALSE
+cm-3.5,自動化されたセキュリティ対応,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:H, a:M",0.394,FALSE
+cm-3.6,暗号技術の管理,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.446,FALSE
+cm-3.7,情報システムに対する変更の見直し,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+cm-3.8,構成変更の防止又は制限,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.51,FALSE
+cm-4,影響分析,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"ID.RA-07, PR.PS-05",compute.os,"c:M, i:H, a:M",0.478,FALSE
+cm-4.1,独立した試験環境,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+cm-4.2,管理策の検証,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+cm-5,変更に対するアクセス制限,CM,Tier2,Tier1,Tier1,Tier1,Tier1,-,-,,physical.facility,"c:M, i:H, a:M",0.68,TRUE
+cm-5.1,自動化されたアクセス制限実施及び監査ログ,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.42,FALSE
+cm-5.4,2名以上による認可,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:H, a:M",0.42,FALSE
+cm-5.5,開発及び運用に関する特権の制限,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:M, i:H, a:M",0.45,FALSE
+cm-5.6,ライブラリ特権の制限,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.264,FALSE
+cm-6,構成設定,CM,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,PR.PS-01,compute.os,"c:M, i:H, a:M",0.51,FALSE
+cm-6.1,自動化された管理、適用及び検証,CM,Tier1,Tier2,Tier1,Tier2,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.637,TRUE
+cm-6.2,認可されていない変更への対応,CM,Tier1,Tier2,Tier2,Tier2,Tier2,-,-,,governance.process,"c:M, i:H, a:M",0.472,TRUE
+cm-7,最小機能,CM,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"PR.PS-01, PR.PS-05, PR.PS-02",compute.os,"c:M, i:H, a:M",0.442,FALSE
+cm-7.1,定期的な確認,CM,Tier2,Tier1,Tier1,Tier1,Tier1,-,-,,governance.process,"c:M, i:H, a:M",0.525,TRUE
+cm-7.2,プログラムの実行防止,CM,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,,application.custom,"c:M, i:H, a:M",0.413,FALSE
+cm-7.3,登録に関する要件の遵守,CM,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,governance.process,"c:M, i:H, a:M",0.409,FALSE
+cm-7.4,認可されていないソフトウェア — 例外として拒否,CM,Tier1,Tier2,Tier1,Tier2,Tier2,-,-,,governance.process,"c:M, i:H, a:M",0.56,TRUE
+cm-7.5,認可されたソフトウェア － 例外として許可,CM,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,application.custom,"c:M, i:H, a:M",0.396,FALSE
+cm-7.6,制限された権限を備えた閉鎖空間,CM,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,compute.container,"c:M, i:H, a:M",0.472,FALSE
+cm-7.7,保護された環境内でのコード実行,CM,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,application.custom,"c:M, i:H, a:M",0.371,FALSE
+cm-7.8,実行ファイル又は実行可能コード,CM,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,application.custom,"c:M, i:H, a:M",0.371,FALSE
+cm-7.9,認可されていないハードウェアの使用禁止,CM,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,governance.process,"c:M, i:H, a:M",0.472,FALSE
+cm-8,情報システム構成品の一覧,CM,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"PR.PS-03, ID.AM-01, ID.AM-02, ID.AM-07, DE.CM-09, ID.AM-05",governance.process,"c:M, i:H, a:M",0.525,FALSE
+cm-8.1,導入時及び廃棄時の更新,CM,Tier2,Tier1,Tier1,Tier1,Tier1,-,-,,governance.process,"c:M, i:H, a:M",0.525,TRUE
+cm-8.2,自動化された維持,CM,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.394,FALSE
+cm-8.3,認可されていない構成品有無の自動化された確認,CM,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.394,FALSE
+cm-8.4,責任者の識別情報,CM,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+cm-8.6,評価された構成及び承認された差異,CM,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+cm-8.7,一元的なリポジトリ,CM,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+cm-8.8,自動化された位置追跡機能,CM,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,physical.facility,"c:M, i:H, a:M",0.478,FALSE
+cm-8.9,情報システムへの構成品の割当,CM,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+cm-9,構成管理プロセス,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.PS-01,governance.policy,"c:M, i:H, a:M",0.534,FALSE
+cm-9.1,責任の割当,CM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.policy,"c:M, i:H, a:M",0.534,FALSE
+cp-1,方針及び実施手順,CP,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"GV.OC-03, GV.PO-01, GV.PO-02",governance.policy,"c:M, i:M, a:H",0.712,FALSE
+cp-10,情報システムの復旧及び再構成,CP,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,"RC.RP-01, RC.RP-04, PR.DS-11, RC.RP-03, RC.RP-05, PR.IR-03",governance.process,"c:M, i:H, a:H",0.472,FALSE
+cp-10.2,トランザクションの復旧,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:H",0.289,FALSE
+cp-10.4,時間内の復元,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.backup,"c:M, i:H, a:H",0.367,FALSE
+cp-10.6,構成品の保護,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:H",0.478,FALSE
+cp-11,代替の通信プロトコル,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"PR.IR-02, ID.AM-08, PR.IR-03",compute.os,"c:M, i:M, a:H",0.414,FALSE
+cp-12,セーフモード,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:M, a:H",0.394,FALSE
+cp-13,代替のセキュリティの仕組み,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:M, a:H",0.394,FALSE
+cp-2,緊急時対応計画,CP,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,"RC.CO-04, RC.RP-01, RC.RP-04, GV.OC-04, ID.RA-04, RC.CO-03, ID.AM-08, PR.IR-04, ID.IM-04, RC.RP-02, PR.IR-03, ID.AM-05, DE.AE-04, RC.RP-06",governance.process,"c:M, i:M, a:H",0.472,FALSE
+cp-2.1,関連計画との調整,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:M, a:H",0.394,FALSE
+cp-2.2,キャパシティプランニング,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.infrastructure,"c:M, i:M, a:H",0.146,FALSE
+cp-2.3,任務及び業務機能の再開,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:M, a:H",0.394,FALSE
+cp-2.5,任務及び業務機能の継続,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:M, a:H",0.394,FALSE
+cp-2.6,代替系の処理拠点及び保管拠点,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:M, a:H",0.394,FALSE
+cp-2.7,外部サービスプロバイダーとの調整,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:M, a:H",0.394,FALSE
+cp-2.8,重要資産の特定,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:M, a:H",0.478,FALSE
+cp-3,緊急時対応教育,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.AT-01,governance.process,"c:M, i:M, a:H",0.394,FALSE
+cp-3.1,模擬事象,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:M, a:H",0.394,FALSE
+cp-3.2,教育環境で使用される仕組み,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:M, a:H",0.394,FALSE
+cp-4,緊急時対応計画のテスト,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,ID.IM-02,governance.process,"c:M, i:M, a:H",0.394,FALSE
+cp-4.1,関連計画との調整,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:M, a:H",0.394,FALSE
+cp-4.2,代替系の処理拠点,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+cp-4.3,自動化されたテスト,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:M, a:H",0.394,FALSE
+cp-4.4,完全な復旧及び再構成,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:M, a:H",0.394,FALSE
+cp-4.5,セルフチャレンジ,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:M, a:H",0.394,FALSE
+cp-6,代替系の保管拠点,CP,Tier2,Tier2,Tier1,Tier2,Tier1,-,-,PR.DS-11,physical.facility,"c:M, i:M, a:H",0.595,FALSE
+cp-6.1,主系拠点からの離隔,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+cp-6.2,目標復旧時間及び目標復旧時点,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:M, a:H",0.394,FALSE
+cp-6.3,アクセス可能性,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+cp-7,代替系の処理拠点,CP,Tier2,Tier2,Tier1,Tier2,Tier1,-,-,"PR.IR-02, PR.IR-03",physical.facility,"c:M, i:M, a:H",0.637,FALSE
+cp-7.1,主系拠点からの離隔,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+cp-7.2,アクセス可能性,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+cp-7.3,サービスの優先順位,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:M, a:H",0.394,FALSE
+cp-7.4,試用準備,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+cp-7.6,主系拠点に復帰が不可能な状況,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:M, a:H",0.394,FALSE
+cp-8,通信サービス,CP,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,"PR.IR-02, PR.IR-03",governance.process,"c:M, i:M, a:H",0.409,FALSE
+cp-8.1,サービス提供の優先順位,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:M, a:H",0.341,FALSE
+cp-8.2,単一障害点,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:M, a:H",0.414,FALSE
+cp-8.3,主系及び代替系の電気通信事業者の離隔,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:M, a:H",0.341,FALSE
+cp-8.4,電気通信事業者の緊急時対応計画,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:M, a:H",0.394,FALSE
+cp-8.5,代替系通信サービスのテスト,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:M, a:H",0.341,FALSE
+cp-9,システムのバックアップ,CP,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,"RC.RP-03, PR.IR-03, PR.DS-11",data.backup,"c:H, i:H, a:H",0.441,FALSE
+cp-9.1,信頼性及び完全性のテスト,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.backup,"c:H, i:H, a:H",0.367,FALSE
+cp-9.2,サンプルを使用した復元テスト,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.backup,"c:H, i:H, a:H",0.367,FALSE
+cp-9.3,重要情報の離隔保管,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:H, i:H, a:H",0.446,FALSE
+cp-9.5,代替系保管拠点への伝送,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.backup,"c:H, i:H, a:H",0.367,FALSE
+cp-9.6,冗長性のある二次システム,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:H, i:H, a:H",0.367,FALSE
+cp-9.7,削除又は破壊の2名以上による認可,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:H, i:H, a:H",0.42,FALSE
+cp-9.8,暗号化による保護,CP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.backup,"c:H, i:H, a:H",0.367,FALSE
+ia-1,方針及び実施手順,IA,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"PR.AA-03, PR.AA-02, GV.PO-02, GV.OC-03, PR.AA-04, GV.PO-01, PR.AA-01",governance.policy,"c:H, i:H, a:M",0.76,FALSE
+ia-10,状況適応型認証,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.AA-03,identity.authn,"c:H, i:H, a:M",0.48,FALSE
+ia-11,再認証,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.AA-03,identity.authn,"c:H, i:H, a:M",0.48,FALSE
+ia-12,本人確認,IA,Tier2,Tier1,Tier1,Tier1,Tier1,-,-,"PR.AA-02, PR.AA-01",human.personnel,"c:H, i:H, a:M",0.56,TRUE
+ia-12.1,上司による認可,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.directory,"c:H, i:H, a:M",0.42,FALSE
+ia-12.2,本人確認情報の根拠,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,human.personnel,"c:H, i:H, a:M",0.42,FALSE
+ia-12.3,本人確認情報の根拠の確認及び検証,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,human.personnel,"c:H, i:H, a:M",0.42,FALSE
+ia-12.4,対面による確認及び検証,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,human.personnel,"c:H, i:H, a:M",0.42,FALSE
+ia-12.5,住所確認,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.infrastructure,"c:H, i:H, a:M",0.146,FALSE
+ia-12.6,外部主体が確認した識別情報の受け入れ,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authn,"c:H, i:H, a:M",0.48,FALSE
+ia-2,識別及び認証（組織の利用者）,IA,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"PR.AA-03, PR.AA-02, PR.AA-01, PR.AA-04",identity.authn,"c:H, i:H, a:H",0.64,FALSE
+ia-2.1,特権アカウントの多要素認証,IA,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,identity.authn,"c:H, i:H, a:H",0.576,FALSE
+ia-2.10,シングルサインオン,IA,Tier2,Tier2,Tier2,Tier2,Tier3,-,-,,identity.authn,"c:H, i:H, a:H",0.576,FALSE
+ia-2.12,ICカードの認証情報の受け入れ,IA,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,identity.authn,"c:H, i:H, a:H",0.576,FALSE
+ia-2.13,別の通信経路を用いた認証,IA,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,identity.authn,"c:H, i:H, a:H",0.576,FALSE
+ia-2.2,非特権アカウントの多要素認証,IA,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,identity.authn,"c:H, i:H, a:H",0.576,FALSE
+ia-2.5,グループ認証時の個人認証,IA,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,identity.authn,"c:H, i:H, a:H",0.576,FALSE
+ia-2.6,アカウントへのアクセス － 分離された機器,IA,Tier1,Tier2,Tier2,Tier2,Tier2,-,-,,compute.endpoint,"c:H, i:H, a:H",0.576,TRUE
+ia-2.8,アカウントへのアクセス － リプレイ攻撃耐性,IA,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,identity.authn,"c:H, i:H, a:H",0.576,FALSE
+ia-3,機器の識別及び認証,IA,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,PR.AA-03,compute.endpoint,"c:H, i:H, a:M",0.576,FALSE
+ia-3.1,暗号に基づく双方向認証,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authn,"c:H, i:H, a:M",0.48,FALSE
+ia-3.3,動的アドレス割当,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:H, i:H, a:M",0.341,FALSE
+ia-3.4,機器の構成証明,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:M",0.51,FALSE
+ia-4,識別子の管理,IA,Tier2,Tier1,Tier1,Tier1,Tier1,-,-,"PR.AA-03, PR.AA-02, PR.AA-01",identity.directory,"c:H, i:H, a:M",0.56,TRUE
+ia-4.1,公開アカウント識別子と同一のアカウント識別子の禁止,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.directory,"c:H, i:H, a:M",0.42,FALSE
+ia-4.4,個人の身分の識別,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.directory,"c:H, i:H, a:M",0.42,FALSE
+ia-4.5,動的管理,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.directory,"c:H, i:H, a:M",0.42,FALSE
+ia-4.6,組織横断的な管理,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.directory,"c:H, i:H, a:M",0.42,FALSE
+ia-4.8,仮名化識別子,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.directory,"c:H, i:H, a:M",0.42,FALSE
+ia-4.9,属性の維持及び保護,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.directory,"c:H, i:H, a:M",0.42,FALSE
+ia-5,認証手段の管理,IA,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"PR.AA-03, PR.AA-02, PR.AA-01, PR.AA-04",governance.policy,"c:H, i:H, a:M",0.76,FALSE
+ia-5.1,パスワードによる認証,IA,Tier2,Tier1,Tier1,Tier1,Tier1,-,-,,identity.authn,"c:H, i:H, a:M",0.64,TRUE
+ia-5.10,認証子の動的な関連付け,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authn,"c:H, i:H, a:M",0.48,FALSE
+ia-5.12,生体認証の精度,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authn,"c:H, i:H, a:M",0.48,FALSE
+ia-5.13,キャッシュされた認証子の有効期限,IA,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,compute.os,"c:H, i:H, a:M",0.51,FALSE
+ia-5.14,PKIトラストストアの内容管理,IA,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,identity.authn,"c:H, i:H, a:M",0.576,FALSE
+ia-5.15,GSA承認の製品及びサービス,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authn,"c:H, i:H, a:M",0.48,FALSE
+ia-5.16,対面又は信頼できる外部主体による認証手段の発行,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,human.personnel,"c:H, i:H, a:M",0.42,FALSE
+ia-5.17,生体認証のなりすまし攻撃の検知,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authn,"c:H, i:H, a:M",0.48,FALSE
+ia-5.18,パスワードマネージャー,IA,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,application.custom,"c:H, i:H, a:M",0.396,FALSE
+ia-5.2,公開鍵に基づく認証,IA,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,identity.authn,"c:H, i:H, a:M",0.576,FALSE
+ia-5.5,引渡し前の認証手段の変更,IA,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,identity.authn,"c:H, i:H, a:M",0.48,FALSE
+ia-5.6,認証手段の保護,IA,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,identity.authn,"c:H, i:H, a:M",0.48,FALSE
+ia-5.7,暗号化されていない動的な認証手段の埋め込み禁止,IA,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,application.custom,"c:H, i:H, a:M",0.396,FALSE
+ia-5.8,複数のシステムアカウント,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.directory,"c:H, i:H, a:M",0.42,FALSE
+ia-5.9,認証連携した認証情報の管理,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authn,"c:H, i:H, a:M",0.48,FALSE
+ia-6,認証のフィードバック,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authn,"c:H, i:H, a:M",0.48,FALSE
+ia-7,暗号モジュールの認証,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:M",0.33,FALSE
+ia-8,識別及び認証（組織外のシステム利用者）,IA,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,"PR.AA-03, PR.AA-01, PR.AA-04",identity.authn,"c:H, i:H, a:M",0.576,FALSE
+ia-8.1,他の政府機関の身分証明書ICカードの認証情報の受け入れ,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authn,"c:H, i:H, a:M",0.48,FALSE
+ia-8.2,外部の認証子の受け入れ,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authn,"c:H, i:H, a:M",0.48,FALSE
+ia-8.4,定められたプロファイルの使用,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authn,"c:H, i:H, a:M",0.48,FALSE
+ia-8.5,PIV-I認証情報の受け入れ,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authn,"c:H, i:H, a:M",0.48,FALSE
+ia-8.6,非関連性,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authn,"c:H, i:H, a:M",0.48,FALSE
+ia-9,サービスの識別及び認証,IA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.AA-03,application.custom,"c:H, i:H, a:M",0.33,FALSE
+ir-1,方針及び実施手順,IR,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"GV.OC-03, ID.IM-04, GV.PO-01, GV.PO-02",governance.policy,"c:M, i:H, a:H",0.712,FALSE
+ir-2,インシデント対応訓練,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.AT-01,governance.process,"c:M, i:H, a:H",0.394,FALSE
+ir-2.1,模擬事象,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:H, a:H",0.394,FALSE
+ir-2.2,自動化された訓練環境,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:H, a:H",0.394,FALSE
+ir-2.3,侵害,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:H, a:H",0.394,FALSE
+ir-3,インシデント対応のテスト,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,ID.IM-02,governance.process,"c:M, i:H, a:H",0.394,FALSE
+ir-3.1,自動化されたテスト,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:H, a:H",0.394,FALSE
+ir-3.2,関連計画との調整,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:H, a:H",0.394,FALSE
+ir-3.3,継続的改善,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:H, a:H",0.394,FALSE
+ir-4,インシデント処理,IR,Tier2,Tier1,Tier1,Tier1,Tier1,-,-,"RC.RP-01, ID.IM-03, DE.AE-03, DE.AE-07, RS.MA-02, RS.MA-03, RS.AN-07, DE.AE-04, GV.SC-08, RC.RP-06, RS.MI-02, RS.MA-01, RC.CO-03, RS.AN-06, RC.RP-02, DE.AE-02, RS.CO-02, DE.AE-08, RS.AN-08, RS.AN-03, RS.MA-04, DE.AE-06, RS.MA-05, RS.MI-01, GV.SC-10, RC.CO-04, RS.CO-03, DE.CM-01",governance.process,"c:H, i:H, a:H",0.525,TRUE
+ir-4.1,自動化されたインシデント対処プロセス,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:H, i:H, a:H",0.394,FALSE
+ir-4.10,サプライチェーンとの調整,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:H, i:H, a:H",0.394,FALSE
+ir-4.11,統合的なインシデント対応チーム,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:H, i:H, a:H",0.394,FALSE
+ir-4.12,悪意のあるコード及び痕跡の分析,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:H, i:H, a:H",0.394,FALSE
+ir-4.13,振舞い分析,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:H, i:H, a:H",0.394,FALSE
+ir-4.14,SOC,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:H, i:H, a:H",0.394,FALSE
+ir-4.15,広報及び信頼回復,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:H, i:H, a:H",0.394,FALSE
+ir-4.2,動的再構成,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:H, i:H, a:H",0.394,FALSE
+ir-4.3,業務の継続,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:H, i:H, a:H",0.394,FALSE
+ir-4.4,情報の相互関連付け,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:H, i:H, a:H",0.367,FALSE
+ir-4.5,自動的なシステムの無効化,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:H, i:H, a:H",0.394,FALSE
+ir-4.6,インサイダー脅威,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:H, i:H, a:H",0.394,FALSE
+ir-4.7,インサイダー脅威 — 組織内連携,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:H, i:H, a:H",0.394,FALSE
+ir-4.8,外部組織との相互関連付け,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:H, i:H, a:H",0.394,FALSE
+ir-4.9,動的な対応機能,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:H, i:H, a:H",0.394,FALSE
+ir-5,インシデント監視,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"RS.AN-03, DE.AE-07, RS.MA-03, RS.AN-06, RS.AN-08, RS.MA-02, DE.AE-02, DE.AE-04, DE.AE-08",compute.services,"c:M, i:H, a:M",0.394,FALSE
+ir-5.1,自動化された追跡調査、情報収集及び分析,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.367,FALSE
+ir-6,インシデントの通報,IR,Tier3,Tier3,Tier1,Tier3,Tier3,-,-,"RS.MA-04, DE.AE-06, RS.CO-03, RS.MA-02, RS.CO-02, GV.SC-08, DE.AE-08",governance.process,"c:M, i:H, a:H",0.525,FALSE
+ir-6.1,自動化された通報,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:H, a:H",0.394,FALSE
+ir-6.2,インシデントに関連する脆弱性,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:H, a:H",0.394,FALSE
+ir-6.3,サプライチェーンとの調整,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:H, a:H",0.394,FALSE
+ir-7,インシデント対応支援,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,RS.CO-03,governance.process,"c:M, i:H, a:H",0.394,FALSE
+ir-7.1,情報取得及び支援のための自動化支援,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:H, a:H",0.367,FALSE
+ir-7.2,外部プロバイダーとの調整,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:H, a:H",0.394,FALSE
+ir-8,インシデント対応計画,IR,Tier3,Tier1,Tier1,Tier1,Tier1,-,-,"ID.IM-04, RS.MA-01",governance.process,"c:M, i:H, a:H",0.525,TRUE
+ir-8.1,侵害,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:H, a:H",0.367,FALSE
+ir-9,情報漏えい対応,IR,Tier3,Tier1,Tier1,Tier1,Tier1,-,-,,governance.process,"c:M, i:H, a:H",0.49,TRUE
+ir-9.2,訓練,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:H, a:H",0.394,FALSE
+ir-9.3,漏えい後の業務,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:H, a:H",0.394,FALSE
+ir-9.4,認可されていない職員への暴露,IR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:H, a:H",0.42,FALSE
+ma-1,方針及び実施手順,MA,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"GV.OC-03, GV.PO-01, GV.PO-02",governance.policy,"c:M, i:H, a:H",0.712,FALSE
+ma-2,管理された保守,MA,Tier3,Tier3,Tier2,Tier3,Tier3,-,-,PR.PS-03,compute.services,"c:M, i:H, a:H",0.378,FALSE
+ma-2.2,自動化された保守作業,MA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:H",0.394,FALSE
+ma-3,保守ツール,MA,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,PR.PS-03,compute.services,"c:M, i:H, a:H",0.315,FALSE
+ma-3.1,ツールの検査,MA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:H",0.478,FALSE
+ma-3.2,記憶媒体の検査,MA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:H, a:H",0.315,FALSE
+ma-3.3,認可されていない持ち出しの防止,MA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:H, a:H",0.446,FALSE
+ma-3.4,ツールの使用制限,MA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:H",0.51,FALSE
+ma-3.5,特権での実行,MA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:H",0.42,FALSE
+ma-3.6,ソフトウェアアップデート及び修正パッチ,MA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:H",0.478,FALSE
+ma-4,ネットワーク経由の保守,MA,Tier2,Tier2,Tier2,Tier2,Tier3,-,-,,compute.services,"c:M, i:H, a:H",0.409,FALSE
+ma-4.1,ログの取得及び検査,MA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:H",0.394,FALSE
+ma-4.3,同等のセキュリティ及び無害化,MA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:H",0.446,FALSE
+ma-4.4,保守用セッションの認証及び分離,MA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.perimeter,"c:M, i:H, a:H",0.317,FALSE
+ma-4.5,承認及び通知,MA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:M, i:H, a:H",0.45,FALSE
+ma-4.6,暗号化による保護,MA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.infrastructure,"c:M, i:H, a:H",0.146,FALSE
+ma-4.7,接続切断の検証,MA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.traffic,"c:M, i:H, a:H",0.171,FALSE
+ma-5,保守要員,MA,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,identity.authz,"c:M, i:H, a:H",0.48,FALSE
+ma-5.1,適切な認可を受けていない保守要員,MA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:M, i:H, a:H",0.45,FALSE
+ma-5.2,機密性「高」の情報システムのセキュリティクリアランス,MA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,human.personnel,"c:M, i:H, a:H",0.42,FALSE
+ma-5.3,機密性「高」の情報システムに関する国籍要件,MA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,human.personnel,"c:M, i:H, a:H",0.42,FALSE
+ma-5.4,外国籍の要員,MA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,human.personnel,"c:M, i:H, a:H",0.42,FALSE
+ma-5.5,情報システムに直接関係しない保守,MA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:H, a:H",0.51,FALSE
+ma-6,適時の保守,MA,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,PR.PS-03,compute.os,"c:M, i:H, a:H",0.574,FALSE
+ma-6.1,予防的保守,MA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:H",0.478,FALSE
+ma-6.2,予測的保守,MA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:H",0.478,FALSE
+ma-6.3,予測的保守のための自動化された支援,MA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:H",0.478,FALSE
+ma-7,現場での保守,MA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:H, a:H",0.51,FALSE
+mp-1,方針及び実施手順,MP,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"GV.OC-03, GV.PO-01, GV.PO-02",governance.policy,"c:H, i:M, a:L",0.665,FALSE
+mp-2,記憶媒体の利用,MP,Tier3,Tier3,Tier3,Tier3,Tier2,-,Tier3→Tier2,PR.DS-01,governance.policy,"c:H, i:M, a:L",0.57,FALSE
+mp-3,記憶媒体への標示,MP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.DS-01,data.storage,"c:H, i:M, a:L",0.42,FALSE
+mp-4,記憶媒体の保管,MP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.DS-01,physical.facility,"c:H, i:M, a:L",0.446,FALSE
+mp-4.2,自動化された立入り制限,MP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:H, i:M, a:L",0.51,FALSE
+mp-5,記憶媒体の運搬,MP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.DS-01,physical.facility,"c:H, i:M, a:L",0.446,FALSE
+mp-5.3,管理責任者,MP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:H, i:M, a:L",0.446,FALSE
+mp-6,記憶媒体の無害化,MP,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,PR.DS-01,data.processing,"c:H, i:M, a:L",0.472,FALSE
+mp-6.1,レビュー、承認、追跡、記録及び確認,MP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.compliance,"c:H, i:M, a:L",0.473,FALSE
+mp-6.2,機器のテスト,MP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:M, a:L",0.446,FALSE
+mp-6.3,非破壊的技法,MP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.compliance,"c:H, i:M, a:L",0.473,FALSE
+mp-6.7,2名以上による認可,MP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:H, i:M, a:L",0.42,FALSE
+mp-6.8,リモートによる情報の抹消又は消去,MP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.compliance,"c:H, i:M, a:L",0.473,FALSE
+mp-7,記憶媒体の使用,MP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.DS-01,governance.compliance,"c:H, i:M, a:L",0.473,FALSE
+mp-7.2,無害化耐性を持つ記憶媒体の使用禁止,MP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.endpoint,"c:H, i:M, a:L",0.42,FALSE
+mp-8,記憶媒体の秘密等区分の引下げ,MP,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,PR.DS-01,identity.authz,"c:H, i:M, a:L",0.54,FALSE
+mp-8.1,作業の記録,MP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:H, i:M, a:L",0.367,FALSE
+mp-8.2,機器のテスト,MP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:M, a:L",0.446,FALSE
+mp-8.3,注意電子計算機情報,MP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.storage,"c:H, i:M, a:L",0.42,FALSE
+mp-8.4,秘以上の情報,MP,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:M, a:L",0.45,FALSE
+pe-1,方針及び実施手順,PE,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"GV.OC-03, GV.PO-01, GV.PO-02",governance.policy,"c:M, i:M, a:H",0.712,FALSE
+pe-10,緊急電源遮断,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.51,FALSE
+pe-11,非常用電源,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"PR.IR-04, PR.IR-02",physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-11.1,代替電源 — 最小限必要な運用機能,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-11.2,代替電源 — 自己完結型,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-12,非常用照明,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-12.1,重要な任務及び業務機能,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-13,防火対策,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.IR-02,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-13.1,検知システム － 自動的な起動及び通知,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-13.2,消火システム － 自動的な起動及び通知,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-13.4,検査,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-14,環境制御,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.IR-02,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-14.1,自動制御,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-14.2,警報及び通知による監視,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-15,漏水による被害からの保護,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,DE.CM-02,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-15.1,自動支援,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-16,搬入及び搬出,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-17,代替の勤務拠点,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-18,情報システム構成品の配置場所,PE,Tier3,Tier3,Tier1,Tier3,Tier1,-,-,,physical.facility,"c:M, i:M, a:H",0.68,FALSE
+pe-19,情報漏えい,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.446,FALSE
+pe-19.1,電磁波放射セキュリティの方針及び実施手順,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.446,FALSE
+pe-2,立入りの認可,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.AA-06,physical.facility,"c:M, i:M, a:H",0.51,FALSE
+pe-2.1,配置又は役割に基づく立入り,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.51,FALSE
+pe-2.2,2種類の本人確認形式,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.51,FALSE
+pe-2.3,立会者を伴わない立入り,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.51,FALSE
+pe-20,資産の監視及び追跡,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"DE.CM-02, DE.CM-09",physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-21,電磁パルス保護,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-22,構成品への標示,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.446,FALSE
+pe-23,施設の場所,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-3,物理的アクセス制御,PE,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,PR.AA-06,physical.facility,"c:M, i:M, a:H",0.612,FALSE
+pe-3.1,情報システムへのアクセス,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.51,FALSE
+pe-3.2,施設及び情報システム,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-3.3,継続的警備,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-3.4,施錠可能な容器,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.51,FALSE
+pe-3.5,改ざん防止,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-3.7,物理的障壁,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.51,FALSE
+pe-3.8,施設の侵入試験,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.51,FALSE
+pe-4,伝送回線に関するアクセス制御,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.AA-06,physical.facility,"c:M, i:M, a:H",0.51,FALSE
+pe-5,出力装置に対するアクセス制御,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.AA-06,physical.facility,"c:M, i:M, a:H",0.51,FALSE
+pe-5.2,個人の識別情報への関連付け,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.51,FALSE
+pe-6,立入りの監視,PE,Tier2,Tier2,Tier1,Tier2,Tier2,-,-,"DE.CM-02, PR.AA-06, DE.CM-09",physical.facility,"c:M, i:M, a:H",0.68,FALSE
+pe-6.1,侵入警報装置及び監視装置,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-6.2,自動化された侵入の識別及び対応,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-6.3,映像監視,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-6.4,情報システムへの物理的アクセスの監視,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.51,FALSE
+pe-8,来訪者の立入記録,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.AA-06,physical.facility,"c:M, i:M, a:H",0.51,FALSE
+pe-8.1,自動化された記録の保持及び調査,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.51,FALSE
+pe-8.3,個人情報要素の制限,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.51,FALSE
+pe-9,電力装置及び電力ケーブル,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.AA-06,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-9.1,冗長ケーブル,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pe-9.2,自動電圧制御,PE,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:M, a:H",0.478,FALSE
+pl-1,方針及び実施手順,PL,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"GV.OC-03, GV.PO-01, GV.PO-02",governance.policy,"c:L, i:M, a:L",0.712,FALSE
+pl-10,ベースラインの選択,PL,Tier3,Tier1,Tier1,Tier1,Tier1,-,-,,application.custom,"c:L, i:M, a:L",0.413,TRUE
+pl-11,ベースラインの調整,PL,Tier3,Tier1,Tier1,Tier1,Tier1,-,-,,application.custom,"c:L, i:M, a:L",0.413,TRUE
+pl-2,情報システムのセキュリティ計画書,PL,Tier3,Tier1,Tier1,Tier1,Tier1,-,-,ID.AM-03,compute.os,"c:L, i:M, a:L",0.637,TRUE
+pl-4,行動規則,PL,Tier3,Tier1,Tier1,Tier1,Tier1,-,-,,governance.process,"c:L, i:M, a:L",0.56,TRUE
+pl-4.1,ソーシャルメディア及び外部サイト／アプリケーションの使用制限,PL,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.policy,"c:L, i:M, a:L",0.57,FALSE
+pl-7,運用構想,PL,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:L, i:M, a:L",0.394,FALSE
+pl-8,セキュリティアーキテクチャ,PL,Tier2,Tier1,Tier1,Tier1,Tier1,-,-,,application.custom,"c:L, i:M, a:L",0.413,TRUE
+pl-8.1,多層防御,PL,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:L, i:M, a:L",0.309,FALSE
+pl-8.2,サプライヤーの多様化,PL,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:L, i:M, a:L",0.478,FALSE
+pl-9,一元的管理,PL,Tier3,Tier1,Tier1,Tier1,Tier1,-,-,,application.custom,"c:L, i:M, a:L",0.413,TRUE
+pm-1,方針及び実施手順,PM,Tier1,Tier2,Tier1,Tier2,Tier2,-,-,"GV.PO-02, GV.OC-03, GV.RR-01, GV.RR-02, GV.PO-01",governance.policy,"c:M, i:M, a:M",0.712,TRUE
+pm-10,認可プロセス,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,GV.RR-02,human.personnel,"c:M, i:M, a:M",0.394,FALSE
+pm-11,任務及び業務プロセスの規定,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"GV.OC-01, GV.OC-02, GV.OC-04, GV.OC-05",governance.process,"c:M, i:M, a:M",0.367,FALSE
+pm-12,インサイダー脅威対抗プログラム,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,human.personnel,"c:M, i:M, a:M",0.394,FALSE
+pm-13,セキュリティ要員,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.AT-01,governance.policy,"c:M, i:M, a:M",0.534,FALSE
+pm-14,テスト、教育訓練及び監視,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"ID.IM-02, PR.AT-01",compute.os,"c:M, i:M, a:M",0.478,FALSE
+pm-15,セキュリティに関する組織,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.policy,"c:M, i:M, a:M",0.534,FALSE
+pm-16,脅威に関する意識啓発プログラム,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"ID.RA-03, ID.RA-02",governance.process,"c:M, i:M, a:M",0.394,FALSE
+pm-16.1,脅威情報を共有するための自動化された仕組み,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:M, a:M",0.367,FALSE
+pm-17,外部システム上の注意電子計算機情報の保護,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.policy,"c:M, i:M, a:M",0.534,FALSE
+pm-18,プライバシープログラム計画,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.policy,"c:M, i:M, a:M",0.534,FALSE
+pm-19,プライバシープログラムの責任者の役割,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.policy,"c:M, i:M, a:M",0.534,FALSE
+pm-2,情報セキュリティプログラムの責任者の役割,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"GV.RR-02, GV.RR-01",governance.policy,"c:M, i:M, a:M",0.534,FALSE
+pm-20,プライバシープログラム情報の発信,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.policy,"c:M, i:M, a:M",0.499,FALSE
+pm-20.1,ウェブサイト、アプリケーション及びデジタルサービスへのプライバシー方針の掲載,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.policy,"c:M, i:M, a:M",0.499,FALSE
+pm-21,開示に関する記録,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:M, a:M",0.367,FALSE
+pm-22,個人情報の品質管理,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:M, i:M, a:M",0.394,FALSE
+pm-23,データ管理組織,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.policy,"c:M, i:M, a:M",0.534,FALSE
+pm-24,データ整合性委員会,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.policy,"c:M, i:M, a:M",0.534,FALSE
+pm-25,テスト、教育訓練及び調査で使用される個人情報の最小化,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.risk,"c:M, i:M, a:M",0.367,FALSE
+pm-26,苦情管理,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:M, a:M",0.394,FALSE
+pm-27,プライバシー報告,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.policy,"c:M, i:M, a:M",0.534,FALSE
+pm-28,リスク管理構想,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"GV.RM-05, GV.RM-01, GV.RM-04, GV.RM-03",governance.policy,"c:M, i:M, a:M",0.534,FALSE
+pm-29,リスク管理プログラムの責任者の役割,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.policy,"c:M, i:M, a:M",0.534,FALSE
+pm-3,情報セキュリティのリソース,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,GV.RR-03,governance.policy,"c:M, i:M, a:M",0.534,FALSE
+pm-30,サプライチェーンリスク管理戦略,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"GV.SC-03, GV.SC-04, GV.SC-09, GV.SC-01, GV.SC-02",governance.policy,"c:M, i:M, a:M",0.534,FALSE
+pm-30.1,重要な又は任務上不可欠なアイテムのサプライヤー,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:M, a:M",0.478,FALSE
+pm-31,継続的監視戦略,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:M, a:M",0.478,FALSE
+pm-32,目的適合性,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:M, a:M",0.478,FALSE
+pm-4,将来対応計画,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"ID.IM-01, ID.IM-03, ID.RA-06",compute.os,"c:M, i:M, a:M",0.478,FALSE
+pm-5,情報システムに関する情報の一覧,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"ID.AM-07, ID.AM-01, ID.AM-02, ID.AM-04",compute.os,"c:M, i:M, a:M",0.478,FALSE
+pm-5.1,個人情報の一覧,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:M, a:M",0.446,FALSE
+pm-6,有効性評価,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.policy,"c:M, i:M, a:M",0.534,FALSE
+pm-7,エンタープライズアーキテクチャ,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"GV.OC-05, GV.OC-02, GV.RR-03, GV.OC-04, GV.OC-01",compute.os,"c:M, i:M, a:M",0.478,FALSE
+pm-7.1,移転,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:M, a:M",0.478,FALSE
+pm-8,重要インフラストラクチャ計画,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:M, a:M",0.478,FALSE
+pm-9,リスク管理戦略,PM,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"GV.OC-05, GV.OC-02, GV.RM-06, GV.RM-02, GV.RR-01, GV.RM-07, GV.OC-01, GV.RM-05, GV.RM-04, GV.RM-01, GV.RM-03",compute.os,"c:M, i:M, a:M",0.478,FALSE
+ps-1,方針及び実施手順,PS,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"GV.OC-03, GV.PO-01, GV.RR-04, GV.PO-02",human.personnel,"c:H, i:M, a:L",0.525,FALSE
+ps-2,配置のリスク指定,PS,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,GV.RR-04,human.personnel,"c:H, i:M, a:L",0.42,FALSE
+ps-3,職員の審査,PS,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,GV.RR-04,human.personnel,"c:H, i:M, a:L",0.504,FALSE
+ps-3.1,秘以上の情報,PS,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,human.personnel,"c:H, i:M, a:L",0.42,FALSE
+ps-3.2,正規の教育,PS,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:M, a:L",0.45,FALSE
+ps-3.3,特別な保護を必要とする情報,PS,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,human.personnel,"c:H, i:M, a:L",0.42,FALSE
+ps-3.4,国籍要件,PS,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,human.personnel,"c:H, i:M, a:L",0.42,FALSE
+ps-4,職員の雇用終了,PS,Tier3,Tier1,Tier1,Tier1,Tier1,-,-,GV.RR-04,identity.authz,"c:H, i:M, a:L",0.6,TRUE
+ps-4.1,雇用終了後の要件,PS,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:M, a:L",0.45,FALSE
+ps-4.2,自動化された作業,PS,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:M, a:L",0.51,FALSE
+ps-5,職員の異動,PS,Tier3,Tier1,Tier1,Tier1,Tier1,-,-,GV.RR-04,physical.facility,"c:H, i:M, a:L",0.68,TRUE
+ps-6,アクセス合意書,PS,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,GV.RR-04,identity.authz,"c:H, i:M, a:L",0.45,FALSE
+ps-6.2,特別な保護を必要とする秘以上の情報,PS,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:M, a:L",0.45,FALSE
+ps-6.3,雇用終了後の要件,PS,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:M, a:L",0.45,FALSE
+ps-7,外部の人的セキュリティ,PS,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"GV.RR-02, PR.AT-02, DE.CM-06, GV.RR-04",identity.authz,"c:H, i:M, a:L",0.45,FALSE
+ps-8,職員に対する処分,PS,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,GV.RR-04,governance.policy,"c:H, i:M, a:L",0.57,FALSE
+ps-9,職位記述書,PS,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.policy,"c:H, i:M, a:L",0.534,FALSE
+pt-1,方針及び実施手順,PT,Tier1,Tier2,Tier1,Tier2,Tier2,-,-,"GV.OC-03, GV.PO-01, GV.PO-02",governance.policy,"c:H, i:M, a:L",0.712,TRUE
+pt-2,個人情報の取扱い権限,PT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:M, a:L",0.394,FALSE
+pt-2.1,データタグ,PT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.storage,"c:H, i:M, a:L",0.42,FALSE
+pt-2.2,自動化,PT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:M, a:L",0.446,FALSE
+pt-3,個人情報の取扱い目的,PT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:M, a:L",0.394,FALSE
+pt-3.1,データタグ,PT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.storage,"c:H, i:M, a:L",0.42,FALSE
+pt-3.2,自動化,PT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:M, a:L",0.446,FALSE
+pt-4,同意,PT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:M, a:L",0.394,FALSE
+pt-4.1,調整可能な同意,PT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:M, a:L",0.394,FALSE
+pt-4.2,適時の同意,PT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:M, a:L",0.394,FALSE
+pt-4.3,取り消し,PT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:M, a:L",0.394,FALSE
+pt-5,プライバシー通知,PT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:M, a:L",0.394,FALSE
+pt-5.1,適時の同意,PT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:M, a:L",0.394,FALSE
+pt-5.2,プライバシー法のステートメント,PT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:M, a:L",0.394,FALSE
+pt-6,個人情報の記録システムに関する通知,PT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.policy,"c:H, i:M, a:L",0.499,FALSE
+pt-6.1,定常的使用,PT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:M, a:L",0.394,FALSE
+pt-6.2,適用除外規定,PT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.policy,"c:H, i:M, a:L",0.499,FALSE
+pt-7,個人情報の特別な分類,PT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:M, a:L",0.394,FALSE
+pt-7.1,個人番号,PT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:M, a:L",0.45,FALSE
+pt-7.2,修正第一条情報,PT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:M, a:L",0.394,FALSE
+pt-8,コンピュータ照合要件,PT,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:H, i:M, a:L",0.367,FALSE
+ra-1,方針及び実施手順,RA,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"GV.PO-02, GV.OC-03, GV.RM-05, GV.PO-01, GV.RM-01, GV.RM-03",governance.policy,"c:M, i:H, a:M",0.712,FALSE
+ra-10,脅威ハンティング,RA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"ID.RA-03, ID.RA-02",compute.os,"c:M, i:H, a:M",0.478,FALSE
+ra-2,セキュリティ分類,RA,Tier3,Tier1,Tier1,Tier1,Tier1,-,-,,compute.os,"c:M, i:H, a:M",0.637,TRUE
+ra-2.1,影響度に関する優先順位付け,RA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+ra-3,リスク評価,RA,Tier2,Tier1,Tier1,Tier1,Tier1,-,-,"GV.OC-05, ID.RA-07, GV.OC-02, GV.RM-06, GV.SC-03, ID.RA-03, GV.OC-04, GV.RM-02, ID.RA-04, ID.RA-05, ID.RA-10, GV.OC-01, ID.RA-02, ID.AM-05, DE.AE-04, GV.RM-01, ID.RA-01, ID.RA-06",compute.os,"c:M, i:H, a:M",0.637,TRUE
+ra-3.1,サプライチェーンのリスク評価,RA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,external.supply_chain,"c:M, i:H, a:M",0.225,FALSE
+ra-3.2,全ての情報源に基づく情報の活用,RA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+ra-3.3,動的な脅威認識,RA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+ra-3.4,予測サイバー分析,RA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+ra-5,脆弱性の監視及び検査,RA,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"DE.AE-02, ID.RA-08, ID.RA-01",compute.os,"c:M, i:H, a:M",0.637,FALSE
+ra-5.10,検査情報の相関,RA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+ra-5.11,公衆開示プログラム,RA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:M, i:H, a:M",0.394,FALSE
+ra-5.2,検査対象の脆弱性の更新,RA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+ra-5.3,対象の範囲及び深度,RA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+ra-5.4,取得可能な情報,RA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+ra-5.5,特権アクセス,RA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:M, i:H, a:M",0.45,FALSE
+ra-5.6,自動化された傾向分析,RA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.478,FALSE
+ra-5.8,過去の監査ログの検査,RA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:M, i:H, a:M",0.394,FALSE
+ra-6,技術的監視対策のための調査,RA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:H, a:M",0.478,FALSE
+ra-7,リスク対応,RA,Tier3,Tier1,Tier1,Tier1,Tier1,-,-,ID.RA-06,compute.os,"c:M, i:H, a:M",0.637,TRUE
+ra-8,プライバシー影響評価,RA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.446,FALSE
+ra-9,重要度分析,RA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"GV.RM-06, GV.OC-04, ID.RA-04, GV.OC-01, ID.AM-05",compute.os,"c:M, i:H, a:M",0.478,FALSE
+sa-1,方針及び実施手順,SA,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"GV.RR-03, GV.PO-02, GV.OC-03, GV.PO-01, GV.SC-01",governance.policy,"c:M, i:H, a:M",0.475,FALSE
+sa-10,開発者による構成管理,SA,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"PR.PS-01, ID.RA-09, PR.PS-06, PR.PS-02",compute.os,"c:M, i:H, a:M",0.425,FALSE
+sa-10.1,ソフトウェア及びファームウェアの完全性検証,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-10.2,代替の構成管理プロセス,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-10.3,ハードウェアの完全性検証,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-10.4,信頼できる新たなバージョンの生成,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-10.5,バージョン管理のためのマッピングの完全性,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-10.6,信頼できる配布,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-10.7,セキュリティの代表者,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.319,FALSE
+sa-11,開発者によるテスト及び評価,SA,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"PR.PS-06, ID.RA-01",application.custom,"c:M, i:H, a:M",0.275,FALSE
+sa-11.1,静的コード解析,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-11.2,脅威のモデル化及び脆弱性分析,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-11.3,評価計画及び証拠の独立的検証,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-11.4,手動によるコードレビュー,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-11.5,侵入試験,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-11.6,攻撃対象領域の調査,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-11.7,テスト及び評価の範囲の検証,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-11.8,動的コード解析,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-11.9,対話型アプリケーションセキュリティテスト,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-15,開発プロセス、規格及びツール,SA,Tier1,Tier2,Tier1,Tier2,Tier2,-,-,PR.PS-06,application.custom,"c:M, i:H, a:M",0.275,TRUE
+sa-15.1,品質評価指標,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-15.10,インシデント対応計画,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-15.11,情報システム又は情報システム構成品の保管,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-15.12,個人情報の最小化,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.289,FALSE
+sa-15.2,セキュリティ追跡ツール,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-15.3,重要度分析,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-15.5,攻撃対象領域の低減,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-15.6,継続的改善,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-15.7,自動化された脆弱性分析,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-15.8,脅威及び脆弱性情報の再利用,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-16,開発者が提供する教育訓練,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.PS-06,compute.os,"c:M, i:H, a:M",0.319,FALSE
+sa-17,開発者によるセキュリティアーキテクチャ及び設計,SA,Tier1,Tier2,Tier1,Tier2,Tier2,-,-,PR.PS-06,application.custom,"c:M, i:H, a:M",0.275,TRUE
+sa-17.1,形式的方針モデル,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-17.2,セキュリティ関連の構成品,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-17.3,形式的対応,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-17.4,非形式的対応,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-17.5,概念的に簡単な設計,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-17.6,テストのための構築,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-17.7,最小権限のための構築,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.33,FALSE
+sa-17.8,オーケストレーション,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-17.9,設計の多様化,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-2,リソースの割当,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.policy,"c:M, i:H, a:M",0.356,FALSE
+sa-20,重要な構成品のカスタム開発,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-21,開発者の審査,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.33,FALSE
+sa-22,サポート切れの情報システム構成品,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-23,特殊化,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-3,システム開発ライフサイクル,SA,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,PR.PS-06,application.custom,"c:M, i:H, a:M",0.248,FALSE
+sa-3.1,施策環境の管理,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-3.2,実データ又は運用データの使用,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.compliance,"c:M, i:H, a:M",0.473,FALSE
+sa-3.3,技術更新,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-4,取得プロセス,SA,Tier1,Tier2,Tier1,Tier2,Tier2,-,-,"GV.SC-05, GV.SC-06, PR.PS-06",compute.os,"c:M, i:H, a:M",0.425,TRUE
+sa-4.1,管理策の機能特性,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.319,FALSE
+sa-4.10,承認されたPIV製品の使用,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authn,"c:M, i:H, a:M",0.48,FALSE
+sa-4.11,個人情報の記録システム,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.319,FALSE
+sa-4.12,データの所有権,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,external.supply_chain,"c:M, i:H, a:M",0.21,FALSE
+sa-4.2,管理策のための設計及び実装情報,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-4.3,開発方法、技法及び活動,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-4.5,情報システム、情報システム構成品及び情報システムサービスの構成,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.319,FALSE
+sa-4.6,情報保証製品の使用,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,external.supply_chain,"c:M, i:H, a:M",0.21,FALSE
+sa-4.7,承認済み保護プロファイル,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,external.supply_chain,"c:M, i:H, a:M",0.21,FALSE
+sa-4.8,管理策の継続監視計画,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.319,FALSE
+sa-4.9,使用する機能、ポート、プロトコル及びサービス,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.414,FALSE
+sa-5,システム関連文書,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:M",0.319,FALSE
+sa-8,セキュリティエンジニアリングの原則,SA,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,PR.PS-06,application.custom,"c:M, i:H, a:M",0.275,FALSE
+sa-8.1,明確な抽象化,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.10,階層型信頼,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.11,逆改ざん閾値,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.12,階層型保護,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.13,最小セキュリティ要素,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.14,最小権限,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.33,FALSE
+sa-8.15,多要素許可,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.33,FALSE
+sa-8.16,自立信頼性,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.17,安全な分散型構成,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.18,信頼できる通信経路,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.268,FALSE
+sa-8.19,継続的保護,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.2,共通の仕組みの最小化,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.20,安全なメタデータ管理,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.289,FALSE
+sa-8.21,自己分析,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.22,責任追跡性及び追跡可能性,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.23,安全な初期設定,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.24,安全な障害及び復旧,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.25,経済的なセキュリティ,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.26,性能セキュリティ,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.27,人的要因を考慮したセキュリティ,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.28,許容可能なセキュリティ,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.29,再現可能かつ文書化された手順,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.3,モジュール化及び階層化,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.30,手順の厳密性,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.31,安全な情報システム変更,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.32,十分な文書化,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.33,最小化,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:M, i:H, a:M",0.394,FALSE
+sa-8.4,部分的に整序された依存関係,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.5,効率的に媒介されるアクセス,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.33,FALSE
+sa-8.6,最小共有,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.7,複雑性低減,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.8,安全発展性,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-8.9,信頼できる構成品,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-9,外部サービス,SA,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,"GV.SC-03, DE.CM-06, GV.SC-06, GV.SC-07, ID.RA-10, ID.AM-07, GV.SC-01, GV.SC-05",compute.os,"c:M, i:H, a:M",0.319,FALSE
+sa-9.1,リスク評価及び組織の承認,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,external.supply_chain,"c:M, i:H, a:M",0.15,FALSE
+sa-9.2,機能、ポート、プロトコル及びサービスの特定,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.perimeter,"c:M, i:H, a:M",0.317,FALSE
+sa-9.3,プロバイダーとの信頼関係の構築及び維持,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,external.supply_chain,"c:M, i:H, a:M",0.15,FALSE
+sa-9.4,顧客及びプロバイダーの利益の一致,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,external.supply_chain,"c:M, i:H, a:M",0.15,FALSE
+sa-9.5,処理、保存及びサービスの場所,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:H, a:M",0.319,FALSE
+sa-9.6,組織が管理する暗号鍵,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.transit,"c:M, i:H, a:M",0.315,FALSE
+sa-9.7,組織が管理する完全性チェック,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:M, i:H, a:M",0.206,FALSE
+sa-9.8,処理及び保存場所,SA,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:M, i:H, a:M",0.446,FALSE
+sc-1,方針及び実施手順,SC,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"GV.OC-03, GV.PO-01, GV.PO-02",governance.policy,"c:H, i:H, a:H",0.665,FALSE
+sc-10,ネットワーク切断,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authz,"c:H, i:H, a:H",0.45,FALSE
+sc-11,信頼できる経路,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.DS-02,identity.authn,"c:H, i:H, a:H",0.48,FALSE
+sc-11.1,明確に区別できる通信経路,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,identity.authn,"c:H, i:H, a:H",0.48,FALSE
+sc-12,暗号鍵の作成及び管理,SC,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,PR.AA-04,data.transit,"c:H, i:H, a:M",0.378,FALSE
+sc-12.1,可用性,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.transit,"c:H, i:H, a:M",0.315,FALSE
+sc-12.2,対称鍵,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.transit,"c:H, i:H, a:M",0.315,FALSE
+sc-12.3,非対称鍵,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.transit,"c:H, i:H, a:M",0.315,FALSE
+sc-12.6,鍵の物理的管理,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:H, i:H, a:M",0.446,FALSE
+sc-13,暗号化による保護,SC,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,data.transit,"c:H, i:H, a:L",0.378,FALSE
+sc-15,共同作業用の機器及びアプリケーション,SC,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,compute.endpoint,"c:H, i:H, a:H",0.504,FALSE
+sc-15.1,物理的又は論理的な切断,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.endpoint,"c:H, i:H, a:H",0.42,FALSE
+sc-15.3,安全な作業区域での無効化及び除去,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.endpoint,"c:H, i:H, a:H",0.42,FALSE
+sc-15.4,現在の参加者の明示,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.endpoint,"c:H, i:H, a:H",0.42,FALSE
+sc-16,セキュリティ属性の伝送,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.AA-04,data.storage,"c:H, i:H, a:H",0.42,FALSE
+sc-16.1,完全性検証,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.storage,"c:H, i:H, a:H",0.42,FALSE
+sc-16.2,なりすまし防止の仕組み,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.storage,"c:H, i:H, a:H",0.42,FALSE
+sc-16.3,暗号化による関連付け,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.storage,"c:H, i:H, a:H",0.42,FALSE
+sc-17,公開鍵基盤証明書,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.AA-04,identity.authn,"c:H, i:H, a:H",0.48,FALSE
+sc-18,モバイルコード,SC,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,"PR.PS-05, PR.DS-10",application.custom,"c:H, i:H, a:H",0.347,FALSE
+sc-18.1,受け入れを禁止するモバイルコードの特定及び是正措置の実施,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-18.2,調達、開発及び使用,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-18.3,ダウンロード及び実行の防止,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-18.4,自動実行の防止,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-18.5,封じ込め環境内限定の実行許可,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.container,"c:H, i:H, a:H",0.367,FALSE
+sc-2,ユーザー利用機能及びシステム管理機能への分離,SC,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,PR.DS-10,application.custom,"c:H, i:H, a:H",0.396,FALSE
+sc-2.1,非特権的利用者向けのインターフェース,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.33,FALSE
+sc-2.2,関連付けの防止,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-20,安全な名前・アドレス解決サービス（信頼できる送信元）,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:H",0.414,FALSE
+sc-20.2,データの送信元及び完全性,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:H",0.414,FALSE
+sc-21,安全な名前・アドレス解決サービス（再帰的又はキャッシュリゾルバー）,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:H",0.414,FALSE
+sc-22,名前・アドレス解決サービスの構成及び提供,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.IR-01,compute.os,"c:H, i:H, a:H",0.446,FALSE
+sc-23,セッションの真正性,SC,Tier2,Tier2,Tier2,Tier2,Tier3,-,Tier2→Tier3,PR.DS-02,identity.authz,"c:H, i:H, a:H",0.54,FALSE
+sc-23.1,ログアウト時のセッション識別子の無効化,SC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,identity.authz,"c:H, i:H, a:H",0.45,FALSE
+sc-23.3,システムが生成する一意のセッション識別子,SC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,identity.authz,"c:H, i:H, a:H",0.45,FALSE
+sc-23.5,許可された認証局,SC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,identity.authn,"c:H, i:H, a:H",0.48,FALSE
+sc-24,既知の安全な状態での障害,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:H, i:H, a:H",0.367,FALSE
+sc-25,シンノード,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.endpoint,"c:H, i:H, a:H",0.42,FALSE
+sc-26,デコイ,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-27,プラットフォームに依存しないアプリケーション,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-28,保管中の情報の保護,SC,Tier2,Tier2,Tier2,Tier2,Tier1,-,Tier2→Tier1,PR.DS-01,data.storage,"c:H, i:H, a:L",0.504,FALSE
+sc-28.1,暗号化による保護,SC,Tier3,Tier3,Tier2,Tier3,Tier2,-,-,,data.transit,"c:H, i:H, a:L",0.302,FALSE
+sc-28.2,オフラインストレージ,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.storage,"c:H, i:H, a:L",0.42,FALSE
+sc-28.3,暗号鍵,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.transit,"c:H, i:H, a:L",0.315,FALSE
+sc-29,多様性,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-29.1,仮想化技法,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.container,"c:H, i:H, a:H",0.367,FALSE
+sc-3,セキュリティ機能の分離,SC,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,,application.custom,"c:H, i:H, a:H",0.385,FALSE
+sc-3.1,ハードウェアの分離,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-3.2,アクセス制御及び情報フロー制御機能,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.33,FALSE
+sc-3.3,非セキュリティ機能の最小化,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-3.4,モジュールの結合度及び凝集度,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-3.5,階層構造,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-30,隠蔽及び誤導,SC,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,application.custom,"c:H, i:H, a:H",0.347,FALSE
+sc-30.2,ランダム性,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-30.3,処理及び保存の場所の変更,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-30.4,誤解を招く情報,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-30.5,情報システム構成品の隠蔽,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-31,隠れチャネル分析,SC,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,application.custom,"c:H, i:H, a:H",0.347,FALSE
+sc-31.1,隠れチャネルの悪用可能性のテスト,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:H",0.446,FALSE
+sc-31.2,最大帯域幅,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-31.3,運用環境内での帯域幅の測定,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-32,システム分割,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-32.1,特権機能のための物理ドメインの分割,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:H, i:H, a:H",0.446,FALSE
+sc-34,変更不可能な実行可能プログラム,SC,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,application.custom,"c:H, i:H, a:H",0.347,FALSE
+sc-34.1,書き込み可能なストレージの禁止,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-34.2,読み取り専用媒体の完全性保護,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.storage,"c:H, i:H, a:H",0.42,FALSE
+sc-35,外部の悪意のあるコードの識別,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.traffic,"c:H, i:H, a:H",0.171,FALSE
+sc-36,分散型の処理及び保管,SC,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,application.custom,"c:H, i:H, a:H",0.347,FALSE
+sc-36.1,ポーリング技法,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-36.2,同期,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-37,帯域外回線,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:H, i:H, a:H",0.414,FALSE
+sc-37.1,配達又は伝送の確保,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.infrastructure,"c:H, i:H, a:H",0.146,FALSE
+sc-38,運用保全,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:H",0.446,FALSE
+sc-39,プロセス分離,SC,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,application.custom,"c:H, i:H, a:H",0.347,FALSE
+sc-39.1,ハードウェア分離,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-39.2,スレッドごとの実行領域の分離,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-4,共有システムリソース内の情報,SC,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,PR.DS-10,compute.os,"c:H, i:H, a:H",0.497,FALSE
+sc-4.2,マルチレベル又は期間限定処理,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:H",0.414,FALSE
+sc-40,無線リンクの保護,SC,Tier2,Tier2,Tier2,Tier2,Tier3,-,Tier2→Tier3,,physical.facility,"c:H, i:H, a:H",0.497,FALSE
+sc-40.1,電磁干渉,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.infrastructure,"c:H, i:H, a:H",0.146,FALSE
+sc-40.2,検知の可能性の低減,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.infrastructure,"c:H, i:H, a:H",0.146,FALSE
+sc-40.3,模倣的又は操作的な通信の偽装,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.infrastructure,"c:H, i:H, a:H",0.146,FALSE
+sc-40.4,信号パラメーターの識別,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.infrastructure,"c:H, i:H, a:H",0.146,FALSE
+sc-41,ポート及び入出力機器へのアクセス,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.endpoint,"c:H, i:H, a:H",0.42,FALSE
+sc-42,センサーの機能及びデータ,SC,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,compute.endpoint,"c:H, i:H, a:H",0.504,FALSE
+sc-42.1,許可された職員又は役割への伝送,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:H, i:H, a:H",0.367,FALSE
+sc-42.2,認可された使用,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:H, a:H",0.394,FALSE
+sc-42.4,収集に関する通知,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:H, a:H",0.394,FALSE
+sc-42.5,収集の最小化,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:H, a:H",0.394,FALSE
+sc-43,使用制限,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:H, i:H, a:H",0.367,FALSE
+sc-44,デトネーションチャンバ,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-45,システム時刻同期,SC,Tier2,Tier1,Tier1,Tier1,Tier1,-,-,,application.custom,"c:H, i:H, a:H",0.358,TRUE
+sc-45.1,信頼できる時刻源との同期,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.268,FALSE
+sc-45.2,二次の信頼できる時刻源,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.268,FALSE
+sc-46,領域をまたがる方針の実施,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"PR.IR-01, PR.DS-10",network.perimeter,"c:H, i:H, a:H",0.317,FALSE
+sc-47,代替通信経路,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:H",0.414,FALSE
+sc-48,センサーの再配置,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-48.1,センサー又は監視機能の動的な再配置,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-49,ハードウェアによる分離及び方針の実施,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:H, i:H, a:H",0.446,FALSE
+sc-5,サービス妨害からの保護,SC,Tier2,Tier2,Tier2,Tier2,Tier3,-,Tier2→Tier3,"PR.IR-04, PR.IR-02, PR.IR-03",compute.os,"c:H, i:H, a:H",0.497,FALSE
+sc-5.1,他のシステムに対する攻撃能力の制限,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.perimeter,"c:H, i:H, a:H",0.317,FALSE
+sc-5.2,容量、帯域幅及び冗長性,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:H",0.414,FALSE
+sc-5.3,検知及び監視,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:H",0.414,FALSE
+sc-50,ソフトウェアによる分離及び方針の実施,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:H",0.289,FALSE
+sc-51,ハードウェアを利用した保護,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:H, i:H, a:H",0.446,FALSE
+sc-6,リソースの可用性,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"PR.IR-04, ID.AM-05, PR.IR-03",compute.os,"c:H, i:H, a:H",0.446,FALSE
+sc-7,境界防護,SC,Tier1,Tier1,Tier1,Tier1,Tier3,-,Tier1→Tier2,"DE.CM-01, PR.IR-01, ID.AM-03, ID.AM-04",network.perimeter,"c:H, i:H, a:H",0.423,FALSE
+sc-7.10,情報流出の防止,SC,Tier1,Tier1,Tier3,Tier1,Tier3,-,-,,network.perimeter,"c:H, i:H, a:H",0.317,FALSE
+sc-7.11,内部向け通信トラフィックの制限,SC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,network.perimeter,"c:H, i:H, a:H",0.317,FALSE
+sc-7.12,ホスト型の防護,SC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,network.perimeter,"c:H, i:H, a:H",0.317,FALSE
+sc-7.13,セキュリティ用の機器類の隔離,SC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,compute.os,"c:H, i:H, a:H",0.414,FALSE
+sc-7.14,許可されていない物理的接続の防止,SC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,physical.facility,"c:H, i:H, a:H",0.414,FALSE
+sc-7.15,ネットワーク経由の特権アクセス,SC,Tier1,Tier2,Tier3,Tier2,Tier3,-,-,,network.perimeter,"c:H, i:H, a:H",0.317,TRUE
+sc-7.16,情報システム構成品の検出の防止,SC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,compute.os,"c:H, i:H, a:H",0.414,FALSE
+sc-7.17,自動化されたプロトコル形式の強制,SC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,network.perimeter,"c:H, i:H, a:H",0.317,FALSE
+sc-7.18,安全な機能停止,SC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,network.perimeter,"c:H, i:H, a:H",0.317,FALSE
+sc-7.19,組織が設定していないホストからの通信の阻止,SC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,network.perimeter,"c:H, i:H, a:H",0.317,FALSE
+sc-7.20,動的な隔離,SC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,compute.os,"c:H, i:H, a:H",0.414,FALSE
+sc-7.21,情報システム構成品の隔離,SC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,network.perimeter,"c:H, i:H, a:H",0.317,FALSE
+sc-7.22,異なるセキュリティ領域に接続するためのサブネットの分離,SC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,network.perimeter,"c:H, i:H, a:H",0.317,FALSE
+sc-7.23,プロトコル確認失敗時の送信者へのフィードバックの無効化,SC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,network.perimeter,"c:H, i:H, a:H",0.317,FALSE
+sc-7.24,個人情報,SC,Tier1,Tier2,Tier3,Tier2,Tier3,-,-,,network.perimeter,"c:H, i:H, a:H",0.317,TRUE
+sc-7.25,秘以上の情報を取り扱わない情報システムの接続,SC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,network.perimeter,"c:H, i:H, a:H",0.317,FALSE
+sc-7.26,秘以上の情報を取り扱う情報システムの接続,SC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,network.perimeter,"c:H, i:H, a:H",0.317,FALSE
+sc-7.27,秘以上の情報を取り扱わない情報システムの接続,SC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,network.perimeter,"c:H, i:H, a:H",0.317,FALSE
+sc-7.28,公衆ネットワークへの接続,SC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,network.perimeter,"c:H, i:H, a:H",0.317,FALSE
+sc-7.29,機能隔離のための分離されたサブネット,SC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,network.perimeter,"c:H, i:H, a:H",0.317,FALSE
+sc-7.3,アクセスポイント,SC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,network.perimeter,"c:H, i:H, a:H",0.317,FALSE
+sc-7.4,外部通信サービス,SC,Tier1,Tier1,Tier3,Tier1,Tier3,-,-,,governance.policy,"c:H, i:H, a:H",0.463,FALSE
+sc-7.5,原則拒否 － 例外として許可,SC,Tier2,Tier2,Tier3,Tier2,Tier3,-,Tier3→Tier2,,network.perimeter,"c:H, i:H, a:H",0.254,FALSE
+sc-7.7,リモート機器のスプリットトンネリング,SC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,network.perimeter,"c:H, i:H, a:H",0.254,FALSE
+sc-7.8,認証されたプロキシサーバーへのトラフィックの経路制御,SC,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,network.perimeter,"c:H, i:H, a:H",0.317,FALSE
+sc-7.9,脅威となる外部向け通信トラフィックの制限,SC,Tier1,Tier1,Tier3,Tier1,Tier3,-,-,,compute.services,"c:H, i:H, a:H",0.341,FALSE
+sc-8,伝送の機密性及び完全性,SC,Tier2,Tier2,Tier2,Tier2,Tier3,-,-,PR.DS-02,network.infrastructure,"c:H, i:H, a:L",0.176,FALSE
+sc-8.1,暗号化による保護,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.infrastructure,"c:H, i:H, a:L",0.146,FALSE
+sc-8.2,伝送前及び伝送後の処理,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.infrastructure,"c:H, i:H, a:L",0.146,FALSE
+sc-8.3,メッセージ外部の暗号による保護,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.infrastructure,"c:H, i:H, a:L",0.146,FALSE
+sc-8.4,通信の秘匿化又はランダム化,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,network.infrastructure,"c:H, i:H, a:L",0.146,FALSE
+sc-8.5,保護された配信システム,SC,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,physical.facility,"c:H, i:H, a:L",0.414,FALSE
+si-1,方針及び実施手順,SI,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"GV.OC-03, GV.PO-01, GV.PO-02",governance.policy,"c:H, i:H, a:M",0.712,FALSE
+si-10,入力情報の妥当性チェック,SI,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,,data.processing,"c:H, i:H, a:M",0.525,FALSE
+si-10.1,手動による上書き機能,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:H, i:H, a:M",0.367,FALSE
+si-10.2,エラーの点検及び解決,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:H, a:M",0.394,FALSE
+si-10.3,予測可能な動作,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:M",0.309,FALSE
+si-10.4,タイミングの相互作用,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:M",0.309,FALSE
+si-10.5,信頼できるソース及び許可された形式への入力の限定,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:H, a:M",0.394,FALSE
+si-10.6,インジェクション防止,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:M",0.446,FALSE
+si-11,エラー処理,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:M",0.446,FALSE
+si-12,情報の管理及び保持,SI,Tier2,Tier1,Tier1,Tier1,Tier1,-,-,,governance.policy,"c:H, i:H, a:M",0.665,TRUE
+si-12.1,個人情報要素の制限,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:H, a:M",0.394,FALSE
+si-12.2,テスト、教育訓練及び調査における個人情報の最小化,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:H, a:M",0.394,FALSE
+si-12.3,情報の廃棄,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:H, a:M",0.394,FALSE
+si-13,予測可能な故障の防止,SI,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,application.custom,"c:H, i:H, a:M",0.371,FALSE
+si-13.1,構成品の責任の移管,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:H, i:H, a:M",0.394,FALSE
+si-13.3,構成品間の手動による切替,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:H, i:H, a:M",0.394,FALSE
+si-13.4,待機系の情報システム構成品のインストール及び警告,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:H, i:H, a:M",0.394,FALSE
+si-13.5,フェイルオーバー機能,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:H, i:H, a:M",0.394,FALSE
+si-14,非永続性,SI,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,governance.process,"c:H, i:H, a:M",0.472,FALSE
+si-14.1,信頼できる情報源からの更新,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.backup,"c:H, i:H, a:M",0.367,FALSE
+si-14.2,非永続的情報,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:H, a:M",0.394,FALSE
+si-14.3,非永続型の接続,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:M",0.414,FALSE
+si-15,出力情報のフィルタリング,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:M",0.289,FALSE
+si-16,メモリ保護,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,PR.PS-05,application.custom,"c:H, i:H, a:M",0.309,FALSE
+si-17,フェイルセーフ手順,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:H, i:H, a:M",0.394,FALSE
+si-18,個人情報の品質活動,SI,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,data.processing,"c:H, i:H, a:M",0.472,FALSE
+si-18.1,自動支援,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:H, a:M",0.394,FALSE
+si-18.2,データタグ,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.storage,"c:H, i:H, a:M",0.42,FALSE
+si-18.3,収集,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:H, a:M",0.394,FALSE
+si-18.4,個人の要求,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:H, a:M",0.394,FALSE
+si-18.5,修正又は削除の通知,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:H, a:M",0.394,FALSE
+si-19,匿名化,SI,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,data.processing,"c:H, i:H, a:M",0.472,FALSE
+si-19.1,収集,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:H, a:M",0.394,FALSE
+si-19.2,アーカイブ,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.storage,"c:H, i:H, a:M",0.42,FALSE
+si-19.3,供用,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:H, a:M",0.394,FALSE
+si-19.4,直接的な識別子の除去、マスキング、暗号化、ハッシュ化又は置換,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.transit,"c:H, i:H, a:M",0.315,FALSE
+si-19.5,統計分析結果の開示の管理,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:H, a:M",0.394,FALSE
+si-19.6,差分プライバシー,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:H, a:M",0.394,FALSE
+si-19.7,有効性が確認されたアルゴリズム及びソフトウェア,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,application.custom,"c:H, i:H, a:M",0.309,FALSE
+si-19.8,動機づけされた侵入者テスト,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.risk,"c:H, i:H, a:M",0.367,FALSE
+si-2,欠陥修正,SI,Tier1,Tier1,Tier2,Tier1,Tier2,-,-,"ID.RA-08, ID.RA-01",compute.os,"c:M, i:H, a:H",0.459,FALSE
+si-2.2,自動化された欠陥修正状況,SI,Tier3,Tier3,Tier2,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:H",0.459,FALSE
+si-2.3,欠陥修正の時間及び修正作業の基準,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:H",0.478,FALSE
+si-2.4,自動化されたパッチ管理ツール,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:H",0.478,FALSE
+si-2.5,ソフトウェア及びファームウェアの自動アップデート,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:H",0.478,FALSE
+si-2.6,ソフトウェア及びファームウェアの旧バージョンの削除,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:M, i:H, a:H",0.478,FALSE
+si-20,汚染,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:M",0.446,FALSE
+si-21,情報の更新,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,data.processing,"c:H, i:H, a:M",0.394,FALSE
+si-22,情報の多様化,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:M",0.446,FALSE
+si-23,情報の断片化,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:M",0.446,FALSE
+si-3,悪意のあるコード対策,SI,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,DE.CM-01,compute.os,"c:H, i:H, a:M",0.637,FALSE
+si-3.10,悪意のあるコードの分析,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:M",0.478,FALSE
+si-3.4,特権利用者に限定されたアップデート,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:M",0.51,FALSE
+si-3.6,テスト及び検証,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:M",0.478,FALSE
+si-3.8,認可されていないコマンドの検知,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:M",0.478,FALSE
+si-4,情報システムの監視,SI,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"DE.AE-02, DE.CM-01, DE.AE-03, DE.CM-09",compute.services,"c:H, i:H, a:M",0.455,FALSE
+si-4.1,情報システム全体にわたる侵入検知システム,SI,Tier2,Tier2,Tier2,Tier2,Tier3,-,-,,compute.os,"c:H, i:H, a:M",0.574,FALSE
+si-4.10,暗号化された通信の可視性,SI,Tier1,Tier2,Tier2,Tier2,Tier3,-,Tier2→Tier3,,compute.os,"c:H, i:H, a:M",0.497,TRUE
+si-4.11,通信トラフィックの異常の分析,SI,Tier2,Tier2,Tier2,Tier2,Tier3,-,-,,network.traffic,"c:H, i:H, a:M",0.205,FALSE
+si-4.12,組織が生成する自動化された通知,SI,Tier2,Tier2,Tier2,Tier2,Tier3,-,-,,governance.process,"c:H, i:H, a:M",0.472,FALSE
+si-4.13,トラフィック及びイベントのパターン分析,SI,Tier2,Tier2,Tier2,Tier2,Tier3,-,-,,network.traffic,"c:H, i:H, a:M",0.205,FALSE
+si-4.14,無線侵入検知,SI,Tier1,Tier1,Tier2,Tier1,Tier3,-,Tier2→Tier3,,compute.os,"c:H, i:H, a:M",0.497,FALSE
+si-4.15,無線から有線への通信,SI,Tier2,Tier2,Tier2,Tier2,Tier3,-,-,,network.traffic,"c:H, i:H, a:M",0.205,FALSE
+si-4.16,監視情報の相互関連付け,SI,Tier2,Tier2,Tier2,Tier2,Tier3,-,-,,compute.services,"c:H, i:H, a:M",0.472,FALSE
+si-4.17,統合された状況認識,SI,Tier1,Tier2,Tier1,Tier2,Tier3,-,-,,physical.facility,"c:H, i:H, a:M",0.595,TRUE
+si-4.18,トラフィック及びひそかに行われる不正な伝送の分析,SI,Tier1,Tier2,Tier2,Tier2,Tier3,-,Tier2→Tier3,,network.traffic,"c:H, i:H, a:M",0.205,TRUE
+si-4.19,個人に関するリスク,SI,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,,compute.os,"c:H, i:H, a:M",0.68,FALSE
+si-4.2,リアルタイム分析用の自動化されたツール及び仕組み,SI,Tier2,Tier2,Tier2,Tier2,Tier3,-,-,,compute.services,"c:H, i:H, a:M",0.472,FALSE
+si-4.20,特権利用者,SI,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,,compute.services,"c:H, i:H, a:M",0.56,FALSE
+si-4.21,試用期間,SI,Tier1,Tier2,Tier1,Tier2,Tier2,-,-,,human.personnel,"c:H, i:H, a:M",0.56,TRUE
+si-4.22,認可されていないネットワークサービス,SI,Tier2,Tier2,Tier2,Tier2,Tier3,-,-,,network.traffic,"c:H, i:H, a:M",0.205,FALSE
+si-4.23,ホスト型の機器,SI,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,compute.os,"c:H, i:H, a:M",0.574,FALSE
+si-4.24,攻撃に関する痕跡情報,SI,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,compute.os,"c:H, i:H, a:M",0.574,FALSE
+si-4.25,ネットワークトラフィック分析の最適化,SI,Tier2,Tier2,Tier2,Tier2,Tier3,-,-,,network.traffic,"c:H, i:H, a:M",0.205,FALSE
+si-4.3,自動化されたツール及び仕組みの統合,SI,Tier1,Tier2,Tier1,Tier2,Tier2,-,-,,compute.os,"c:H, i:H, a:M",0.68,TRUE
+si-4.4,内部向け及び外部向けの通信トラフィック,SI,Tier2,Tier2,Tier2,Tier2,Tier3,-,Tier2→Tier3,,network.traffic,"c:H, i:H, a:M",0.205,FALSE
+si-4.5,情報システムで生成される通知,SI,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,compute.services,"c:H, i:H, a:M",0.472,FALSE
+si-4.7,不審なイベントへの自動化された対応,SI,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,governance.process,"c:H, i:H, a:M",0.472,FALSE
+si-4.9,監視のツール及び仕組みのテスト,SI,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,compute.os,"c:H, i:H, a:M",0.574,FALSE
+si-5,セキュリティに関する通知、勧告及び指示,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"ID.RA-01, ID.RA-02",governance.process,"c:H, i:H, a:M",0.394,FALSE
+si-5.1,自動化された通知及び勧告,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:H, i:H, a:M",0.394,FALSE
+si-6,セキュリティ機能の検証,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:M",0.478,FALSE
+si-6.2,分散型の試験の自動支援,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:M",0.478,FALSE
+si-6.3,検証結果の報告,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:M",0.478,FALSE
+si-7,ソフトウェア、ファームウェア及び情報の完全性,SI,Tier1,Tier2,Tier1,Tier1,Tier1,-,-,"PR.PS-05, PR.PS-02, RC.RP-05",compute.os,"c:L, i:H, a:H",0.595,TRUE
+si-7.1,完全性検証,SI,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,application.custom,"c:L, i:H, a:H",0.371,FALSE
+si-7.10,ブートファームウェアの保護,SI,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,compute.os,"c:L, i:H, a:H",0.478,FALSE
+si-7.12,完全性の検証,SI,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,compute.os,"c:L, i:H, a:H",0.478,FALSE
+si-7.15,コード認証,SI,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,compute.os,"c:L, i:H, a:H",0.535,FALSE
+si-7.16,監視なしのプロセス実行時間制限,SI,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,compute.services,"c:L, i:H, a:H",0.394,FALSE
+si-7.17,実行時のアプリケーションの自己防護,SI,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,application.custom,"c:L, i:H, a:H",0.309,FALSE
+si-7.2,自動化された完全性侵害の通知,SI,Tier2,Tier2,Tier3,Tier2,Tier3,-,-,,compute.services,"c:L, i:H, a:H",0.394,FALSE
+si-7.3,一元的に管理される完全性ツール,SI,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,application.custom,"c:L, i:H, a:H",0.371,FALSE
+si-7.5,自動化された完全性侵害への対応,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:L, i:H, a:H",0.394,FALSE
+si-7.6,暗号による保護,SI,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,compute.os,"c:L, i:H, a:H",0.535,FALSE
+si-7.7,検知及び対応の統合,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.process,"c:L, i:H, a:H",0.394,FALSE
+si-7.8,重大なイベントの監査機能,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.services,"c:L, i:H, a:H",0.394,FALSE
+si-7.9,ブートプロセスの検証,SI,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,,application.custom,"c:L, i:H, a:H",0.371,FALSE
+si-8,スパム対策,SI,Tier2,Tier2,Tier2,Tier2,Tier3,-,Tier2→Tier3,PR.PS-05,compute.os,"c:H, i:H, a:M",0.497,FALSE
+si-8.2,自動アップデート,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:M",0.478,FALSE
+si-8.3,継続的学習機能,SI,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:M",0.414,FALSE
+sr-1,方針及び実施手順,SR,Tier1,Tier1,Tier1,Tier1,Tier1,-,-,"GV.SC-03, GV.PO-02, GV.OC-03, GV.SC-09, GV.PO-01, GV.SC-10, GV.SC-01, GV.SC-02",governance.policy,"c:H, i:H, a:M",0.475,FALSE
+sr-10,システム又は構成品の検査,SR,Tier3,Tier3,Tier3,Tier2,Tier3,Tier3→Tier2,-,"ID.RA-09, GV.SC-07",compute.os,"c:H, i:H, a:M",0.319,FALSE
+sr-11,構成品の真正性,SR,Tier3,Tier3,Tier3,Tier3,Tier2,-,Tier3→Tier2,"ID.RA-09, GV.SC-09",external.supply_chain,"c:H, i:H, a:M",0.15,FALSE
+sr-11.1,偽造対策に関する教育訓練,SR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,external.supply_chain,"c:H, i:H, a:M",0.15,FALSE
+sr-11.2,構成品の稼働及び修理に関する構成管理,SR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,external.supply_chain,"c:H, i:H, a:M",0.15,FALSE
+sr-11.3,偽造対策スキャン,SR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,external.supply_chain,"c:H, i:H, a:M",0.15,FALSE
+sr-12,構成品の廃棄,SR,Tier3,Tier3,Tier3,Tier3,Tier2,-,Tier3→Tier2,,external.supply_chain,"c:H, i:H, a:M",0.15,FALSE
+sr-2,サプライチェーンリスク管理計画,SR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"GV.SC-03, GV.SC-04, ID.RA-10, GV.SC-01, GV.SC-05, GV.SC-02",governance.policy,"c:H, i:H, a:M",0.356,FALSE
+sr-2.1,SCRMチームの設置,SR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,governance.policy,"c:H, i:H, a:M",0.356,FALSE
+sr-3,サプライチェーンの管理策及びプロセス,SR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"GV.SC-05, GV.SC-03, GV.SC-01",compute.os,"c:H, i:H, a:M",0.319,FALSE
+sr-3.1,多様な供給源,SR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,external.supply_chain,"c:H, i:H, a:M",0.15,FALSE
+sr-3.2,損害の局限,SR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,external.supply_chain,"c:H, i:H, a:M",0.15,FALSE
+sr-3.3,管理策のフローダウン,SR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,external.supply_chain,"c:H, i:H, a:M",0.15,FALSE
+sr-4,来歴,SR,Tier2,Tier2,Tier2,Tier2,Tier2,-,-,"ID.RA-09, GV.SC-07",compute.os,"c:H, i:H, a:M",0.383,FALSE
+sr-4.1,識別,SR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,external.supply_chain,"c:H, i:H, a:M",0.15,FALSE
+sr-4.2,追跡,SR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,external.supply_chain,"c:H, i:H, a:M",0.15,FALSE
+sr-4.3,真正性及び非改ざんの確認,SR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:M",0.319,FALSE
+sr-4.4,サプライチェーンの完全性 — 系統,SR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,external.supply_chain,"c:H, i:H, a:M",0.15,FALSE
+sr-5,取得戦略、ツール及び方法,SR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"GV.SC-05, GV.SC-06",external.supply_chain,"c:H, i:H, a:M",0.15,FALSE
+sr-5.1,適切な供給,SR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,external.supply_chain,"c:H, i:H, a:M",0.15,FALSE
+sr-5.2,選定、受入、変更又はアップデート前の評価,SR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:M",0.319,FALSE
+sr-6,サプライヤーの評価及び見直し,SR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,"GV.SC-06, ID.RA-10, GV.SC-04, GV.SC-07",external.supply_chain,"c:H, i:H, a:M",0.15,FALSE
+sr-6.1,テスト及び分析,SR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:M",0.319,FALSE
+sr-7,サプライチェーン運用保全,SR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,,compute.os,"c:H, i:H, a:M",0.319,FALSE
+sr-8,通知に関する合意,SR,Tier3,Tier3,Tier3,Tier3,Tier3,-,-,GV.SC-08,external.supply_chain,"c:H, i:H, a:M",0.15,FALSE
+sr-9,耐タンパー性及び検知,SR,Tier3,Tier3,Tier3,Tier3,Tier2,-,Tier3→Tier2,"ID.RA-09, GV.SC-07",compute.os,"c:H, i:H, a:M",0.319,FALSE
+sr-9.1,システム開発ライフサイクルの複数段階,SR,Tier3,Tier3,Tier3,Tier2,Tier3,Tier3→Tier2,-,,external.supply_chain,"c:H, i:H, a:M",0.15,FALSE

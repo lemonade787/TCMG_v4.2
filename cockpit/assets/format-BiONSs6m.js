@@ -1,0 +1,1 @@
+function r(t){return`${Math.round(t*100)}%`}function e(t){return new Intl.NumberFormat("en-US").format(Math.round(t))}function o(t){return`${t>=0?"+":""}${(t*100).toFixed(1)}%`}export{r as a,o as b,e as f};

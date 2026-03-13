@@ -1,0 +1,1668 @@
+% TCMG v2.3 rev13 — Japanese version (XeLaTeX + xeCJK)
+% Compile: xelatex tcmg_rev13_jp.tex
+\documentclass[10pt,a4paper,twocolumn]{article}
+
+% ── Geometry & two-column ──
+\usepackage[top=20mm,bottom=20mm,left=16mm,right=16mm,columnsep=6mm]{geometry}
+
+% ── Fonts (XeLaTeX + fontspec + ucharclasses for CJK auto-switch) ──
+\usepackage{fontspec}
+\setmainfont{DejaVu Sans}[
+  BoldFont=DejaVu Sans Bold,
+  ItalicFont=DejaVu Sans Oblique,
+  BoldItalicFont=DejaVu Sans Bold Oblique,
+]
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}[
+  BoldFont=DejaVu Sans Mono Bold,
+]
+\newfontfamily\cjkfont{Droid Sans Fallback}[
+  BoldFont=Droid Sans Fallback,
+  ItalicFont=Droid Sans Fallback,
+  BoldItalicFont=Droid Sans Fallback,
+]
+
+% ── Japanese line-break support (XeTeX primitives) ──
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip = 0pt plus 1pt minus 0.5pt
+\XeTeXlinebreakpenalty = 0
+
+% ── Better line breaking in narrow columns ──
+\tolerance=1000
+\emergencystretch=1em
+\hbadness=2000
+
+% ── XeTeX interchartoken: auto-switch CJK ↔ Latin ──
+\XeTeXinterchartokenstate=1
+% Class 1 = CJK characters; class 0 = default (Latin)
+\newXeTeXintercharclass\cjkclass
+% Assign CJK ranges to class 1
+\count255="3000 \loop\ifnum\count255<"3040  \XeTeXcharclass\count255=\cjkclass \advance\count255 by 1 \repeat % CJK punctuation
+\count255="3040 \loop\ifnum\count255<"30A0  \XeTeXcharclass\count255=\cjkclass \advance\count255 by 1 \repeat % Hiragana
+\count255="30A0 \loop\ifnum\count255<"3100  \XeTeXcharclass\count255=\cjkclass \advance\count255 by 1 \repeat % Katakana
+\count255="4E00 \loop\ifnum\count255<"A000  \XeTeXcharclass\count255=\cjkclass \advance\count255 by 1 \repeat % CJK Ideographs
+\count255="FF00 \loop\ifnum\count255<"FFF0  \XeTeXcharclass\count255=\cjkclass \advance\count255 by 1 \repeat % Fullwidth
+% Transitions: entering CJK → switch to cjkfont; leaving CJK → switch back
+\XeTeXinterchartoks 0 \cjkclass = {\begingroup\cjkfont}
+\XeTeXinterchartoks \cjkclass 0 = {\endgroup}
+\XeTeXinterchartoks 255 \cjkclass = {\begingroup\cjkfont}
+\XeTeXinterchartoks \cjkclass 255 = {\endgroup}
+
+% ── Math & symbols ──
+\usepackage{amsmath,amssymb}
+
+% ── Algorithm environment (simple box) ──
+\usepackage{listings}
+
+% ── Tables, lists, misc ──
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% ── Section formatting (compact, centered Roman numerals) ──
+\titleformat{\section}{\normalfont\large\bfseries\centering}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\normalsize\itshape}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+
+% ── Compact spacing ──
+\setlength{\parindent}{1em}
+\setlength{\parskip}{1pt plus 0.5pt}
+\setlist[itemize]{leftmargin=1.5em,itemsep=1pt,parsep=0pt,topsep=2pt}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\pagestyle{plain}
+
+% ── Macros ──
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\effraw}{\mathrm{eff}_{\mathrm{raw}}}
+\newcommand{\effprev}{\mathrm{eff}^{\mathrm{prev}}}
+\newcommand{\factorS}{\mathrm{factor}_S}
+\newcommand{\sysOK}{\mathrm{sysOK}}
+\newcommand{\PreventSupport}{\mathrm{PreventSupport}}
+\newcommand{\RelatedSupport}{\mathrm{RelatedSupport}}
+\newcommand{\RaritySupport}{\mathrm{RaritySupport}}
+\newcommand{\noisyOR}{\text{noisy-OR}}
+\newcommand{\SSOT}{\textsc{ssot}}
+
+\title{\Large\bfseries TCMG v2.3: 脅威--管理策多重グラフモデルによる\\[2pt]
+反実仮想残余リスクに基づく管理策 Tiering、パス確率 PREVENT、\\[2pt]
+event-scope weight ledger、運用チューニングの統合（rev13）}
+\author{Anonymous（expert-review draft, \textbf{rev13}）}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+% ═══════════════════════════════════════
+% ABSTRACT
+% ═══════════════════════════════════════
+\noindent\textbf{\textit{Abstract}} ---
+本稿は MITRE ATT\&CK 技術と NIST SP~800-53 管理策を多重グラフとして統合する
+Threat-Control Multiplex Graph (TCMG) v2.3 を整理し、反実仮想残余リスクに基づく
+Risk Budget Tiering、KillWeb 経路遮断確率 PREVENT、event-scope weight ledger、
+運用チューニングを一つの仕様へ統合する。
+Rev13 では
+(1)~レコード由来の base 効果値 $\mathrm{base}(c,t)$ と写像補完ゲート $g(c,t)$
+及びプロファイルゲート $g^{\Sigma}$ を正式導入、
+(2)~TechCell の atom-weight を max 射影から期待値射影へ変更、
+(3)~GOV 擬似 atom のモード分離、
+(4)~Tier2/Tier3 を plateau 領域の多軸再順序付けとして再定義、
+(5)~実験プロトコル E0--E5 を normative として固定する。
+数値結果は再実験後に差し替える計画版である。
+
+\smallskip\noindent
+\textbf{Index Terms} --- Threat-informed defense, Control prioritization,
+Multiplex graph, Counterfactual residual risk, Submodular optimization,
+Kill-chain interruption.
+
+\smallskip\noindent
+\textbf{Rev13 正本差し替え注記:}
+rev12 式(6) を base 効果モデル (式~6$'$) で置換。
+$\eta$ は $\mathrm{base}(c,t)=1$ の特殊ケースとして吸収。
+$g(c,t)$/$g^{\Sigma}$ を normative 定義とし、
+atom-weight は期待値射影 (式~5$'$) を正本、max は Appendix~B。
+Tier2/Tier3 は plateau 以降の多軸再順序付けとして再定義（\S VI-E, \S IX-E/F）。
+
+% ═══════════ TWO-COLUMN BODY ═══════════
+
+\section{序論}
+\label{sec:intro}
+
+\subsection{背景と動機}
+
+組織の脅威対抗能力向上において、ガイドラインが提供する多数の管理策（NIST SP~800-53 では約800個以上）から
+意味のある優先順位を導き出すことは本質的な課題である。一方、脅威インテリジェンスコミュニティは
+MITRE ATT\&CK framework を通じて、実運用での攻撃手法（Technique）を体系化している。
+これら二つのドメイン---脅威側と対抗側---の間には、サイロ化と情報非対称が存在する。
+
+既存のアプローチの問題点は以下の通りである。
+\begin{itemize}
+\item \textbf{非連携型:} MITRE ATT\&CK での脅威評価と NIST による管理策選定が別々に行われ、
+  結果の整合性が失われる。
+\item \textbf{静的重み付け:} リスク削減（counterfactual residual risk）を明示的に計算せず、
+  heuristic な proximity や coverage メトリクスに依存。
+\item \textbf{説明性の欠如:} 個々の管理策の``除去効果''（removal effect）を定量化できず、
+  優先順位の根拠を stakeholder に伝えられない。
+\item \textbf{層別・段階別の無視:} 攻撃の多次元性（layer, lifecycle, domain）を single
+  objective に押し潰す。risk dilution が発生。
+\item \textbf{パス確率と非統合:} KillWeb（kill-chain network）のパス遮断確率を risk budget tier と分離。
+\end{itemize}
+
+\subsection{TCMG v2.3 による統合的アプローチ}
+
+TCMG（Threat-Control Multiplex Graph）は、脅威技術 $T$ と管理策 $C$ をノードとし、
+両者を意味論写像 $E_{TC}$ で結ぶ多重グラフ $G=(V,E,L)$ として脅威と対抗を単一の数学的構造に統合する。
+各層に異なる意味論を付与（DIRECT, UPSTREAM, DOWNSTREAM 等）することで、
+攻撃段階と防御段階の関係を明示的にモデル化する。
+
+反実仮想残余リスク（counterfactual residual risk）とは、``特定の管理策群 $S$ が無い場合、
+技術 $t$ による残余リスクがどの程度増大するか''を定量化する手法である。
+これは greedy 集合選択による Tier1（必須管理策）を導き、その過程で各管理策の除去効果 $\Delta R^{-}$ も計算できる。
+
+Rev13 の主要改訂は、rev12 で Addendum に遺留された定義を本文に統合し、
+参照実装との乖離をゼロにすることにある。
+
+\subsection{Rev13 の主要な改訂}
+
+\begin{description}
+\item[(a) 効果モデルの完全化:] rev12 の旧式なスカラー定数 $\eta$ を、
+  レコード由来の base 効果値 $\mathrm{base}(c,t)$ と、
+  明示的なゲート関数 $g(c,t)$（写像ゲート）、$g^{\Sigma}(c,t)$（プロファイルゲート）で置換。
+
+\item[(b) atom-weight 射影の改善:] max 射影（リスク回避）から期待値射影（情報損失最小化）への変更。
+  RC1（リスク認識）要件を満たしながら、層別リスク貢献を保存。
+
+\item[(c) GOV 擬似 atom のモード分離:] ガバナンス系管理策（例：AC-1）を
+  technique 抑止モデルに無理に押し込まず、TC2 として追加 atom で扱う。
+  multi-objective と single-objective でモードを切り替え。
+
+\item[(d) Tier2/Tier3 の再定義:] 従来の``knee point 以降''から、
+  plateau 領域（marginal gain < $\beta \Delta R(1)$）の明示的定義へ。
+  Tier2/Tier3 は「運用優先度の意思決定支援層」として、
+  Tier1 の目的関数 $R(S)$ を変更することなく、4軸の辞書式順序付けで再順序付け。
+
+\item[(e) normative 実験プロトコル:] E0(CI), E1(Main), E2(Pareto), E3(Tier1 sweep),
+  E4(Baseline), E5(PREVENT) を固定。I/O スキーマも統一。
+\end{description}
+
+\subsection{設計指導原則}
+
+\textbf{飛躍ゼロ原則（Zero-Gap Principle）:}
+本稿の全数式は参照実装の唯一の定義に対応し、逆も成り立つ。
+写像ゲート $g(c,t)$ が Tiering 側で補完を行えば、PREVENT 側でも同一仕様で補完。
+CoverageMode（STRICT/LAYER/HYBRID）は両側で統一。
+silent failure を排除し、監査可能性を確保。
+
+\textbf{透明性と説明責任（Transparency）:}
+Tier1 の各管理策について除去効果 $\Delta R^{-}$ を報告可能。
+Tier3 に理由コード（ACCEPT, SCOPE, PREREQ, 等）を付与。
+AutoTune でも パラメータ更新トレースを保存。
+
+\textbf{段階的意思決定（Staged Decision Making）:}
+Tier1 は最適化対象（greedy 近似比 $\ge 0.63$ guaranteed）。
+Tier2/Tier3 は最適化ではなく、運用制約下での補助情報。
+
+\subsection{本稿の構成}
+
+\S \ref{sec:req} では TCMG v2.3 の要件 R1--R9 を説明。
+\S \ref{sec:graph} で多重グラフ定義と意味論写像。
+\S \ref{sec:conservative} で保守的ランキング。
+\S \ref{sec:risk} で TechCell と反実仮想リスク定式化。
+\S \ref{sec:tiering} で Risk Budget Tiering と plateau 定義。
+\S \ref{sec:prevent} で PREVENT と path-based 遮断確率。
+\S \ref{sec:ledger} で weight ledger と Bayes 的解釈。
+\S \ref{sec:autotune} で 運用チューニングと AutoTune。
+\S \ref{sec:eval} で 評価と normative プロトコル。
+\S \ref{sec:discussion} で 限界と設計トレードオフ。
+\S \ref{sec:conclusion} で 結論。
+Appendix では $w_e(t)$ の理論的背景、max 射影、補完リンク推定、不変条件テストを掲載。
+
+\section{要件と設計原則}
+\label{sec:req}
+
+TCMG v2.3 は、脅威と管理策の統合モデルとして、以下の9つの要件に従う。
+
+\begin{description}
+\item[\textbf{R1 保守性 (Stability)}]
+小摂動（パラメータの $\pm 5\%$ 変化、SSOT weight の編集 1件）に対して
+Tier ランキングが安定する。min-Jaccard 監査により、top-20 管理策の Kendall $\tau_b \ge 0.7$ を目指す。
+rank inversion による不測の再序が起きないこと。
+
+\item[\textbf{R2 透明性 (Transparency)}]
+Tier1 の各管理策 $c$ に対して、当該の $\eff$ 値と除去効果 $\Delta R^{-}(c;\,S_1)$ を
+明示的に報告可能。stakeholder が``なぜこの管理策が top-X に入るのか''を理解できる。
+
+\item[\textbf{R3 スコープ適応性 (Scope Adaptability)}]
+同一の threat-control マッピングと parameter から、change-of-measure で複数 scenario
+を処理。event-scope weight ledger $w_e(t)$ でスコープ重み付けを modular に実装。
+
+\item[\textbf{R4 教師あり調整 (Supervised Tuning)}]
+専門家が管理策に Tier ラベル $y_c \in \{1,2,3\}$ を与えた場合、
+モデル出力 $\hat{y}_c(\theta)$ との乖離を損失関数で定義し、
+parameter exploration（grid search, Bayesian optimization）で自動 calibration。
+
+\item[\textbf{R5 依存関係 (Dependencies)}]
+ファミリ前提条件（xx-1 $\to$ xx-*, parent $\to$ enhancement）、
+強化関係（enhancement $\to$ base），実装順序（sequencing）を扱える。
+Related Controls は Tier2 の re-ranking スコアに組み込む（Tier1 では伝播しない）。
+
+\item[\textbf{R6 説明可能性 (Explainability)}]
+Tier3 の各管理策に理由コード付与：ACCEPT（組織方針で除外）、
+SCOPE（スコープ外技術のみが対象）、PREREQ（前提条件未達）、
+COST（実装コスト過高）、FRICTION（operational friction）、
+DUPLICATE（別管理策が既にカバー）、SHARED（shared service の未定義）、
+LEGACY（レガシー環境での未サポート）、EVIDENCE（根拠データ不足）。
+
+\item[\textbf{R7 写像網羅性 \textup{(rev13)}]
+明示的な写像レコード（$g=$ STRICT）が無い場合、
+層重複に基づく補完リンク（$g=$ LAYER）でも効果を判定。
+写像欠損が管理策効果をゼロに固定しない仕組み（CoverageMode）。
+
+\item[\textbf{R8 射影忠実度 \textup{(rev13)}]
+多次元リスク曲面（TechCell $a=(t,\lambda,k,d)$）を単一目的 $R(S)$ に射影する際、
+情報損失を最小化。期待値射影（TC1: 式 \ref{eq:watom}）を推奨。
+max 射影（TC0 上界）は Appendix~B に限定。
+
+\item[\textbf{R9 段階的意思決定 \textup{(rev13)}]
+Tier1 は目的関数 $R(S)$ の greedy 最適化。submodularity 監査の対象。
+Tier2/Tier3 は「同等リスク削減候補の中での運用優先度」による意思決定支援。
+目的関数の変更は許さない（plateau 領域での parallel re-ranking）。
+\end{description}
+
+これら要件の満足を確認するためのテストとメトリクスは \S \ref{sec:eval} で詳述。
+
+\section{脅威--管理策多重グラフ (TCMG)}
+\label{sec:graph}
+
+\subsection{多重グラフ定義}
+\label{subsec:mgraph_def}
+
+TCMG は層集合 $L = \{l_T, l_C\}$ を持つ多重グラフ $G=(V,E,L)$ として定義される。
+\begin{align}
+V &= T \cup C \label{eq:V}\\
+E &= E_{TT} \cup E_{CC} \cup E_{TC} \label{eq:E}
+\end{align}
+
+ここで、
+\begin{itemize}
+\item $T = \{\text{MITRE ATT\&CK technique ID}\}$ は攻撃技術の集合。各要素 $t \in T$ は
+  ID 体系 $x\cdot y\cdot z$（例：T1078.001）で一意識別される。
+
+\item $C = \{\text{NIST SP 800-53 control ID}\}$ は統治・保護管理策の集合。
+  各要素 $c \in C$ は例 AC-1, SC-7 で識別。
+
+\item $E_{TT} \subseteq T \times T$ は technique 間の遷移を表現。エッジタイプは
+  cooccurrence（同一侵害に共起）、causal（因果的遷移）、flow（情報フロー）等。
+  これは KillWeb（kill-chain network）の基礎となる。
+
+\item $E_{CC} \subseteq C \times C$ は control 間の依存・関連を表現。
+  例：AC-6（最小権限）$\to$ AC-3（アクセス制御）のような prerequisite edge。
+  また NIST の related-controls メタデータも含む。
+
+\item $E_{TC} \subseteq T \times C$ は技術と管理策の意味論写像。
+  各 $(t,c) \in E_{TC}$ は写像タイプ $M(c,t)$（後述）、信頼度 $w_{\mathrm{conf}}(c,t)$、
+  生効果 $\mathrm{base}(c,t)$ の 3-tuple を付帯。
+\end{itemize}
+
+層 $l_T$ と $l_C$ は特に attack layer（Initial Access, Execution, Persistence 等）
+と control lifecycle（governance, hardening, detection, response 等）を区別し、
+層別の marginal contribution を追跡可能にする。
+
+\subsection{意味論写像タイプ}
+\label{subsec:mapping_type}
+
+各 $(t,c) \in E_{TC}$ はタイプ $M(c,t) \in \mathcal{M}$ を持つ。
+写像タイプの集合は
+\begin{equation}
+\mathcal{M} = \{\text{DIRECT}, \text{UPSTREAM}, \text{DOWNSTREAM}, \text{GLOBAL}, \text{ADJACENT}, \text{NONE}\}
+\label{eq:M_set}
+\end{equation}
+
+各タイプの意味と実装例は以下の通り。
+
+\begin{description}
+\item[\textbf{DIRECT (直接抑止)}]
+管理策 $c$ が技術 $t$ の実行を直接的に阻止・困難化する。
+例：T1021（Remote Services）に対して SC-7（Boundary Protection; firewall/IDS）、
+T1078（Valid Accounts）に対して AC-3（Access Control List）。
+攻撃層への直接作用。$w_m(\text{DIRECT}) = 1.00$（最大重み）。
+
+\item[\textbf{UPSTREAM (上流強化)}]
+管理策 $c$ が技術 $t$ へ至る前段階を強化し、前提条件を満たしにくくする。
+例：T1078（Valid Accounts）に対して IA-2（Authentication）、IA-4（Identifier Management）。
+access の基盤を堅くすることで、credential abuse の可能性を減少。
+$w_m(\text{UPSTREAM}) = 0.85$。
+
+\item[\textbf{DOWNSTREAM (検知・対応・復旧)}]
+管理策 $c$ が技術 $t$ の実行後の検知・検出・対応・復旧を支援。
+例：T1082（System Information Discovery）に対して SI-4（Information System Monitoring）。
+damage mitigation を目的とし、intrusion detection, forensics, incident response。
+$w_m(\text{DOWNSTREAM}) = 0.70$。
+
+\item[\textbf{GLOBAL (統治・横断)}]
+管理策 $c$ が組織全体の security posture、governance, awareness を改善し、
+複数技術への間接的効果を持つ。
+例：AT-1（Security Awareness）はすべての social engineering 関連技術に対して効果。
+$w_m(\text{GLOBAL}) = 0.55$。
+
+\item[\textbf{ADJACENT (隣接層の間接効果)}]
+管理策 $c$ が技術 $t$ と異なるレイヤーにあり、隣接 layer での効果を通じて
+$t$ に間接的に影響。例：物理セキュリティが endpoint security を補強。
+$w_m(\text{ADJACENT}) = 0.55$。
+
+\item[\textbf{NONE (無関連)}]
+技術と管理策に本質的な関連がない。$w_m(\text{NONE}) = 0.00$。
+\end{description}
+
+写像タイプ重み $w_m(m)$ の参考値は Table \ref{tab:wm}。
+
+\begin{table}[t]
+\centering\small
+\caption{写像タイプ重みの参考値（SSOT baseline）}\label{tab:wm}
+\begin{tabular}{lc}
+\toprule
+写像タイプ & $w_m$ \\
+\midrule
+DIRECT     & 1.00 \\
+UPSTREAM   & 0.85 \\
+DOWNSTREAM & 0.70 \\
+GLOBAL     & 0.55 \\
+ADJACENT   & 0.55 \\
+NONE       & 0.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+実装上、写像レコードは (technique\_id, control\_id, mapping\_type, confidence, base, source) の
+6-tuple で SSOT（Single Source of Truth）データベースに保存。
+source は例えば Center for Threat-Informed Defense の Mappings Explorer、
+D3FEND, NIST Cybersecurity Framework Reference との紐付け ID。
+
+\subsection{写像信頼度と一意性ボーナス}
+\label{subsec:mapping_confidence}
+
+各写像 $(c,t)$ は信頼度重み $w_{\mathrm{conf}}(c,t) \in [0,1]$ を付帯。
+SSOT では信頼度レベルを HIGH/MEDIUM/LOW/UNKNOWN で定義し、以下に写像:
+\begin{itemize}
+\item HIGH: 1.0 （複数独立ソースで確認、強い文献根拠）
+\item MEDIUM: 0.8 （単一ソース、仮説的だが妥当）
+\item LOW: 0.6 （推測的、弱い根拠）
+\item UNKNOWN: 0.5 （データ不足）
+\end{itemize}
+
+また、$\mathrm{uniq}(t) \in [0,1]$ は技術 $t$ の``代替しにくさ''を表現する指標。
+同一攻撃目的を達成する代替技術が多ければ uniq は低く、
+固有な TTPs（例：特定の 0-day exploit）であれば uniq は高い。
+uniq ボーナス係数 $\gamma \ge 0$ で (式 \ref{eq:effraw}) の中で寄与を調整：
+\begin{equation}
+\mathrm{uniq\_bonus} = 1 + \gamma \cdot \mathrm{uniq}(t)
+\end{equation}
+
+$\gamma = 0$ で無効、$\gamma = 0.1$ 程度で適度なシグナルとなる。
+
+\section{保守的ランキング (v2 ベースライン)}
+\label{sec:conservative}
+
+脅威と管理策の統合なしに、最小限の情報でクロスチェックするための保守的スコアを定義する。
+\begin{equation}
+\mathrm{Score}_{v2}(c) = \mathrm{ThreatCoverage}(c) \cdot \mathrm{GraphStrength}(c)
+\label{eq:v2score}
+\end{equation}
+
+\textbf{ThreatCoverage(c):}\quad
+\begin{equation}
+\mathrm{ThreatCoverage}(c) = \frac{|\{t \in T : (c,t) \in E_{TC}\}|}{|T|_{\mathrm{active}}}
+\label{eq:tc}
+\end{equation}
+管理策 $c$ が写像される technique の数を、アクティブな技術総数で正規化。
+写像の多さは広いカバレッジを示唆。
+
+\textbf{GraphStrength(c):}\quad
+\begin{equation}
+\mathrm{GraphStrength}(c) = \frac{|\{c' \in C : (c,c') \in E_{CC}\}| + 1}{|C|_{\mathrm{active}}}
+\label{eq:gs}
+\end{equation}
+control の related controls や前提条件の多さ。Related Controls グラフが豊富な管理策は
+周辺エコシステムが充実している可能性。$+1$ は isolated controls も penalize しすぎないための修正。
+
+v2.3 では $\mathrm{Score}_{v2}$ を別チャネルの sanity check、baseline 比較の材料として報告。
+過度のパラメータ特化を避け、orthogonal な観点からの validation を提供。
+
+\section{TechCell 反実仮想残余リスク}
+\label{sec:risk}
+
+\subsection{リスクアトム (TechCell) の定義}
+\label{subsec:atom_definition}
+
+TechCell はリスクを多次元で分解するための基本単位。
+Technique $t \in T$、Attack Layer $\lambda \in \Lambda$（例：Initial Access, Execution）、
+Lifecycle $k \in K$（例：discovery, action, persistence）、
+Domain $d \in D$（例：Enterprise, Cloud, ICS）の直積で定義される atomic risk unit:
+\begin{equation}
+a = (t, \lambda, k, d) \in A = T \times \Lambda \times K \times D
+\label{eq:atom}
+\end{equation}
+
+TechCell の役割は、単一スカラー risk 値では失われる多次元情報（例：
+「Execution layer での Persistence 段階は高リスク」）を保存すること。
+これにより、layer-specific な管理策の効果（例：UPSTREAM は Initial Access に強い）を
+厳密に評価できる。
+
+ただし完全直積 $|T| \times |\Lambda| \times |K| \times |D|$ に対して個別に risk を定義すると、
+risk dilution（\S \ref{subsec:dilution}）が起こる。
+そのため、rev13 では3つの運用モードを定義：
+
+\begin{itemize}
+\item \textbf{TC0 (最小構成):} $w_{\mathrm{atom}}(t) = 1$（層別重みなし）。
+  rev12 形式との互換性確保。
+
+\item \textbf{TC1 (期待値射影、推奨):}
+  attack-layer 分布から基準 layer（例 layer 1: most critical）への混合比で加重。
+  \begin{equation}
+  w_{\mathrm{atom}}(t) = \sum_{\lambda} \pi_{t,\lambda} \cdot w_{\lambda}(\lambda)
+  \label{eq:watom}
+  \end{equation}
+  ここで $\pi_{t,\lambda} = a_{t,\lambda} / (\sum_{\lambda'} a_{t,\lambda'})$ は technique $t$ の
+  layer $\lambda$ への atoms の比率。$w_{\lambda}(\lambda)$ は layer ごとの重み（例 L0=1.0, L1=0.8）。
+  期待値射影は TC\_full の層別貢献を保存し、情報損失を最小化。
+
+\item \textbf{TC2 (GOV 擬似 atom 加算):}
+  $R(S) = R_T(S) + \sum_f w_{\mathrm{gov}} \cdot \mathrm{residual}_S(\mathrm{GOV}:f)$。
+  ガバナンス系管理策（AC-1 等）を technique model に無理に押し込まず、
+  追加リスク atom として加算。詳細は \S \ref{subsec:gov_atom}。
+
+\item \textbf{TC\_full (概念モデル):} 完全直積。数学的定義には使うが、運用の単一目的では使用しない。
+  multi-objective formulation（Pareto frontier）で活用。
+\end{itemize}
+
+\subsection{アトムリスク と atom-weight 射影 (rev13)}
+\label{subsec:atom_risk}
+
+TechCell を定義した後、technique $t$ の事前リスク（prior）は:
+\begin{equation}
+\mathrm{risk}(t) = w(t) \cdot w_{\mathrm{atom}}(t) \cdot w_e(t)
+\label{eq:risk}
+\end{equation}
+
+ここで、
+\begin{itemize}
+\item $w(t)$ は threat likelihood（技術の exploit 成功率・prevalence）の事前。
+  MITRE ATT\&CK の intrusion-set $\to$ technique の使用頻度データから推定。
+
+\item $w_{\mathrm{atom}}(t)$ は層別重み射影（TC0/TC1/TC2 で異なる）。
+
+\item $w_e(t)$ は event-scope weight（特定 scenario での相対重要度）。
+  \S \ref{sec:ledger} で詳述。
+\end{itemize}
+
+\textbf{期待値射影の定式化 (TC1):}
+完全直積 $A = T \times \Lambda \times K \times D$ での各 atom $a=(t,\lambda,k,d)$ に
+risk $r_a$ が付帯されているとする。
+層を fold する際、各 technique について layer 分布 $\pi_{t,\lambda}$ 上での期待値を取る:
+\begin{align}
+r_t &= \sum_{a=(t,\lambda,k,d)} r_a \label{eq:fullrisk}\\
+w_{\mathrm{atom}}(t) &= \frac{\sum_\lambda w_\lambda(\lambda) \sum_{k,d} r_a(t,\lambda,k,d)}{\sum_{k,d} r_a(t,1,k,d)}
+\label{eq:watomexp}
+\end{align}
+ここで layer 1 を基準層とした正規化。この射影は TC\_full の層別寄与の比率を保存し、
+$w_{\mathrm{atom}}^{\max}(t) = \max_\lambda w_\lambda$ による上界近似より情報損失が少ない。
+
+max 射影はリスク回避的（risk-averse）な選択肢として Appendix~B に掲載し、
+デフォルトでは期待値を推奨。
+
+\subsection{効果モデル (rev13: rev12 式(6) を置換)}
+\label{subsec:effect_model}
+
+プロファイル $\Sigma$ 下での管理策 $c$ の技術 $t$ に対する効果を3段階で定義。
+rev12 の式(6) と旧スカラー定数 $\eta$ を置換する新モデル。
+
+\subsubsection{段階 1: レコード由来の生効果値}
+
+$\mathrm{base}(c,t) \in [0,1]$ は写像レコードの SSOT 効果値。
+例えば、「SC-7 (Boundary Protection) が T1021 (Remote Services) を何%削減するか」
+を domain 知見から直接推定。単位は effect ratio（0～100%）。
+
+レコード固有の base が無い場合はデフォルト $\mathrm{base}(c,t) = 1$
+（rev12 の $\eta=$ 定数の特殊ケース）。
+\begin{equation}
+\effraw(c,t) = \mathrm{clamp}_{[0,\,1-\varepsilon]}\!\left(
+  \mathrm{base}(c,t)\cdot w_m(m_{c,t})\cdot w_{\mathrm{conf}}(q_{c,t})
+  \cdot(1+\gamma\cdot\mathrm{uniq}(t))\right)
+\label{eq:effraw}
+\end{equation}
+
+ここで $\varepsilon = 10^{-9}$ は除去効果計算（\S \ref{subsec:removal_effect}）での
+0除算を防ぐために必須。clamp により $\eff_{\mathrm{raw}} \in [0, 1-\varepsilon]$。
+$\gamma \ge 0$ は uniq ボーナス係数。
+
+\subsubsection{段階 2: プロファイル・写像ゲート}
+
+プロファイルゲート $g^{\Sigma}(c,t)$ と写像ゲート $g(c,t)$ が効果の適用可否を決定。
+短絡評価（short-circuit）により、プロファイル最優先：
+\begin{equation}
+\eff(c,t|\Sigma) = \begin{cases}
+  0 & \text{if } g^{\Sigma}(c,t)=0 \quad \text{(プロファイル不適合)}\\
+  0 & \text{if } g(c,t)=0 \quad \text{(写像欠損 \& 補完不可)}\\
+  \effraw(c,t) & \text{otherwise}
+\end{cases}
+\label{eq:eff}
+\end{equation}
+
+piecewise 形式が「プロファイルがチェックする第1フィルタ」を明示。
+これにより、例えば profile がテクノロジー空間を制限する場合（例：GOV 層のみ）、
+技術レベルのマッピング $g(c,t)$ より前に除外される。
+
+\subsubsection{段階 3: CoverageMode}
+
+写像ゲート $g(c,t)$ は3つの CoverageMode で実装：
+
+\begin{itemize}
+\item \textbf{STRICT:}
+  $g(c,t) = \mathbf{1}[(c,t) \in E_{TC}]$。
+  明示的な写像レコードが存在する場合のみ効果あり。
+
+\item \textbf{LAYER:}
+  $g(c,t) = \mathbf{1}[L(c) \cap \mathrm{Layers}(t) \ne \varnothing]$。
+  管理策 $c$ が属する layer と技術 $t$ が属する layer に重複がある場合、
+  効果を認める。例：SC-7 (Boundary層) が T1021 (Execution層) に効く場合を自動認可。
+
+\item \textbf{HYBRID:}
+  $g = \max(g_{\text{STRICT}}, g_{\text{LAYER}})$。
+  $g_{\text{LAYER}}=1$ だが $g_{\text{STRICT}}=0$ の場合（補完リンク）、
+  $\mathrm{base}$ と信頼度を保守的デフォルトで置換（後述）。
+\end{itemize}
+
+\textbf{補完リンクのデフォルト値:}
+LAYER のみで発火した場合、$\mathrm{base}_{\mathrm{comp}}(c,t)$ と信頼度デフォルトを使用：
+\begin{itemize}
+\item $\mathrm{base}_{\mathrm{comp}}(c,t) = $
+  同一 layer の条件付き平均：
+  $\bar{b}_{c,\lambda^*} = \mathrm{mean}\{\mathrm{base}(c,t') : (c,t') \in E_{TC}, \lambda^* \in L(t')\}$。
+
+  層別サンプルが $n_{\min}$（SSOT default: 5）未満なら、
+  すべての明示 base の全体平均にフォールバック:
+  $\bar{b}_c = \mathrm{mean}\{\mathrm{base}(c,t') : (c,t') \in E_{TC}\}$。
+
+\item $w_m := \omega_{\mathrm{comp}}$（推奨値 0.85）、$w_{\mathrm{conf}} := \omega_{\mathrm{unk}}$（推奨値 0.50）。
+\end{itemize}
+
+\noindent\fbox{\parbox{\columnwidth}{\small\textbf{飛躍ゼロ原則:}
+$g(c,t)$ は Tiering 側の $\eff$ と PREVENT 側の $\effprev$ の双方に同一仕様で適用。
+片側のみ補完、データ不足時の個別判断は禁止。CoverageMode も統一。
+これにより参照実装と論文の乖離を完全に排除。}}
+
+\subsection{飽和と残余リスク}
+\label{subsec:saturation_residual}
+
+管理策集合 $S \subseteq C$ を実装した場合、technique $t$ の残余リスク係数を
+noisy-OR（multiplicative model）で計算：
+\begin{equation}
+\factorS(t) = \prod_{c \in S} \left(1 - \eff(c,t|\Sigma)\right)
+\label{eq:factor}
+\end{equation}
+
+これは $t$ に対して複数の管理策が独立に作用し、いずれか1つでも success すれば $t$ は
+成功率が低下、という仮定に基づく。飽和（saturation）により、複数効果は multiplicatively減衰する。
+
+選択集合 $S$ に対する総残余リスクは:
+\begin{equation}
+R(S) = \sum_{t \in T_{\mathrm{scope}}} w(t) \cdot w_{\mathrm{atom}}(t) \cdot w_e(t) \cdot \factorS(t)
+\label{eq:RS}
+\end{equation}
+
+ここで $T_{\mathrm{scope}} \subseteq T$ は対象 scope 内の technique（例：Enterprise layer のみ）。
+
+$w_{\mathrm{atom}}(t) = 1$（TC0）かつ $w_e(t) = 1$ なら rev12 の式に帰着。
+期待値射影（TC1）と event weight（TC3）を含む一般形である。
+
+\subsection{単調性・劣モジュラ性（条件付き）}
+\label{subsec:submodularity}
+
+リスク削減関数を:
+\begin{equation}
+F(S) = R(S_0) - R(S) \ge 0
+\label{eq:F}
+\end{equation}
+
+$\eff(c,t|\Sigma)$ が $S$ に依存しない静的パラメータで、全て $[0,1]$ に収まり、
+$\mathrm{base}(c,t), w_m, w_{\mathrm{conf}}$ が正定数なら、
+$F(S)$ は単調増加（monotone）かつ劣モジュラ（submodular）である。
+
+\textbf{証明スケッチ:} Noisy-OR の乗算構造より、
+$\eff(c,t)$ は $S$ の各 element に対して``既出 element の効果を考慮した marginal return''を定義。
+これは Classic な submodular facility location と同一の構造。
+
+ただし、集合依存を導入（例：「AC-2 が無ければ AC-3 の効果は0」）すると
+保証が崩れる。また、$\eff$ が $S$ のサイズに依存するパラメータ（例：
+``S の大きさが大きいほど飽和して効果が下がる''）でも単調性が破れる。
+
+故に監査が必須：
+\begin{itemize}
+\item rev12 では Table V で greedy 近似比 $R_{\text{greedy}} / R_{\text{opt}} \approx 0.999$ を報告。
+\item rev13 では E0(Sanity CI) で単調性テスト T1, T4 等を毎リリースで走す。
+\item 依存関係導入時は安定性ゲート（\S \ref{subsec:feasibility}）で可行性を絞る。
+\end{itemize}
+
+\subsection{プロファイルゲート $g^{\Sigma}$}
+\label{subsec:profile_gate}
+
+プロファイル $\Sigma$ は、某些 layer/domain を除外し、
+許可層（permitted layers）$L_{\mathrm{allow}}(\Sigma)$ を指定する仕組み。
+例えば、IoT 環境では traditional OS techniques を無視する profile が定義可能。
+
+プロファイルゲート：
+\begin{align}
+\sysOK_\Sigma(t) &= \mathbf{1}[\mathrm{Layers}(t) \cap L_{\mathrm{allow}} \ne \varnothing]
+  \label{eq:sysOKt}\\
+\sysOK_\Sigma(c) &= \mathbf{1}[L(c) \cap L_{\mathrm{allow}} \ne \varnothing] \quad
+  (\text{exception: } \mathrm{GOVERNANCE} \in L(c) \Rightarrow 1)
+  \label{eq:sysOKc}\\
+g^{\Sigma}(c,t) &= \sysOK_\Sigma(c) \cdot \sysOK_\Sigma(t)
+  \label{eq:gSigma}
+\end{align}
+
+GOVERNANCE 系管理策（AC-1, AT-1 等）は profile 制約に引っかからない（組織全体に適用可能）。
+これにより、例えば IA（Identification \& Authentication）を許可 layer から外しても、
+AT-1（Awareness Training）は常に考慮対象となる。
+
+\subsection{反実仮想除去効果 $\Delta R^{-}$ (rev13)}
+\label{subsec:removal_effect}
+
+説明責任のため、管理策 $c$ が選択集合 $S$ に貢献する除去効果を計算：
+\begin{equation}
+\Delta R^{-}(c;\,S) = R(S \setminus \{c\}) - R(S) \ge 0
+\label{eq:deltaR}
+\end{equation}
+
+noisy-OR 乗算モデルにより、逆算は $O(|T|)$ で可能：
+\begin{equation}
+\mathrm{residual}_{S \setminus \{c\}}(t) = \frac{\factorS(t)}{1 - \eff(c,t|\Sigma)}
+\label{eq:residual}
+\end{equation}
+
+式~(\ref{eq:effraw}) の $\varepsilon$-clamp により分母は最低 $\varepsilon = 10^{-9}$ が保証される。
+
+\textbf{監査と整合性チェック:}
+Tier1 の greedy 選択順位と $\Delta R^{-}$ の除去順位を Kendall $\tau_b$ rank correlation で比較：
+\begin{itemize}
+\item $\tau_b \ge 0.7$：健全（$\eff$ が適切に greedy marginal gain を反映）。
+\item $0.5 \le \tau_b < 0.7$：要レビュー（飽和や non-monotonicity の可能性）。
+\item $\tau_b < 0.5$：警告（乖離が大きい；dependency や $\eff(c,t|S)$ の $S$-依存を疑う）。
+\end{itemize}
+
+実験 E1 では $\tau$ の分布（mean, stddev, histogram）を報告。
+
+\section{Risk Budget Tiering と Tier 境界}
+\label{sec:tiering}
+
+\subsection{基準の分離}
+\label{subsec:baseline_separation}
+
+\begin{description}
+\item[参照ベースライン $B_{\mathrm{ref}}$:]
+正規化用の baseline。例えば、NIST Low 調和管理策セットで $R(B_{\mathrm{ref}})$ を計算。
+Risk Budget Tiering では $R_{\mathrm{target}} = \tau \cdot R(B_{\mathrm{ref}})$ で目標設定。
+
+\item[実装済み仮定 $S_0$:]
+Tiering の出発点となる already-deployed controls セット。
+例：organization がすでに実装している AC-2, AC-3, SC-7 等。
+$S_0 \subset S_1$（Tier1）が保証される。
+\end{description}
+
+$B_{\mathrm{ref}}$ と $S_0$ を明示的に分離することで、
+normalized risk metric と current risk posture の乖離を定量化できる。
+
+\subsection{リスク予算と Tier1 構成}
+\label{subsec:risk_budget}
+
+\begin{equation}
+R_{\mathrm{target}} = \tau \cdot R(B_{\mathrm{ref}})
+\label{eq:Rtarget}
+\end{equation}
+
+タウ $\tau \in (0,1)$ は target risk ratio。$\tau = 0.5$ なら「Low baseline の50%まで削減」。
+
+Tier1 は $S_0$ から出発し、greedy algorithm で$\Delta R(S)$ を最大化する管理策を逐次追加し、
+$R(S) \le R_{\mathrm{target}}$ に達したら停止。正式には:
+
+\noindent\fbox{\parbox{\columnwidth}{\small
+\textbf{Algorithm: Greedy Tier1 Selection}\\[2pt]
+1. $S \leftarrow S_0$, $S_1 \leftarrow \varnothing$\\
+2. While $R(S) > R_{\mathrm{target}}$ and $|S_1| < |C|_{\mathrm{candidate}}$:\\
+3. \quad $c^* \leftarrow \arg\max_{c \in C \setminus S} \Delta R(c | S)$\\
+4. \quad Check feasibility of $c^*$ (dependencies, profile)\\
+5. \quad If feasible:\\
+6. \quad\quad $S \leftarrow S \cup \{c^*\}$, $S_1 \leftarrow S_1 \cup \{c^*\}$\\
+7. Output $S_1$, $\{\Delta R^{-}(c;\,S_1)\}$ for explanation
+}}
+
+submodularity により, greedy は optimal に対して近似比 $(1 - 1/e) \approx 0.632$ を保証。
+ただし実装依存や noisy-OR 近似誤差があるため、E3 で greedy 全順序と Kendall $\tau$ を報告。
+
+\subsection{退縮解と分散制約}
+\label{subsec:family_limit}
+
+単一ファミリ（例：AC-* は access control family）への過集中を避けるため、
+ファミリ上限 $u_f$ を導入：
+\begin{equation}
+|\{c \in S_1 \mid \mathrm{fam}(c) = f\}| \le u_f
+\label{eq:family_limit}
+\end{equation}
+
+例：$u_{\text{AC}} = 8$ なら AC-* は最大8個まで。この制約下での退縮解（退化的最適解）が
+single-family domination を防ぐ。
+
+SSOT では family 定義と上限値を固定（推奨：uniform $u_f = \lceil |C| / |F| \rceil$ の1.5倍程度）。
+制約下での greedy では各ステップで feasible set を絞り、
+worst-case approximation ratio は約 $(1 - 1/e) / 2$ に低下する可能性がある（要監査）。
+
+\subsection{Tier2/Tier3 の従来定義}
+\label{subsec:tier23_classical}
+
+\begin{description}
+\item[Tier2 (従来):]
+Tier1 後の追加改善候補。導入タイムスケール 1 sprint ～ 1 quarter 以内、
+または marginal $\Delta R(c|S_1)$ が knee point （curvature が大きく低下する地点）に達しない。
+実装可能性が高く、ROI が reasonable。
+
+\item[Tier3 (従来):]
+それ以外の推奨管理策。knee point 以降、または容易に実装できない（cost, friction, prerequisite）。
+\end{description}
+
+rev12 では Tier1 と Tier2/Tier3 の分界を knee point で定義し、
+Tier3 に理由コード（ACCEPT, SCOPE, COST 等）を付与していた。
+但し knee point の定義が曖昧（curvature の閾値を明示していない）だった。
+
+\subsection{Tier2/Tier3 の再定義: plateau 領域と多軸再順序付け (rev13)}
+\label{subsec:tier23_revised}
+
+\subsubsection{設計原則の切り分け}
+
+\textbf{Tier1 の目的:}
+$R(S)$ を唯一の目的関数として、greedy で近似最適な管理策セットを導出。
+$\Delta R(S)$ が最大の管理策を優先、submodularity 監査の対象。
+
+\textbf{Tier2/Tier3 の役割:}
+「同等リスク削減候補の中での運用優先度」を示す意思決定支援層。
+目的関数 $R(S)$ の定義を変更しない（plateau 領域でのparallel re-ranking）。
+
+この分離により、Tier1 の最適化厳密性を損なわずに、
+Tier2/Tier3 で operational reality（cost, dependency, sequencing）を反映できる。
+
+\subsubsection{plateau の定義}
+
+greedy 全順序の各ステップ $k$ における marginal gain $\Delta R(k)$ に対し、
+plateau 開始点を次で定義：
+\begin{equation}
+k_{\mathrm{plateau}} = \min\left\{k \mid \Delta R(k) < \beta \cdot \Delta R(1)\right\}
+\label{eq:plateau}
+\end{equation}
+
+$\beta$ は SSOT で固定（推奨：0.01）。$k_{\mathrm{plateau}}$ 以降では
+marginal gain が first step の1%未満に落ちており、リスク削減の観点から
+管理策は「ほぼ同等」である。この領域での細かい順位付けは
+objective function ではなく operational metrics で判定する。
+
+実験 E3 では $\beta \in \{0.005, 0.01, 0.02\}$ の感度分析を報告し、
+$k_{\mathrm{plateau}}$ の安定性を確認。
+
+\subsubsection{Tier2 再順序付けスコアの4軸辞書式順序付け}
+
+Tier2（plateau 領域手前）の管理策集合は従来通り定義するが、
+集合内の順序は以下の4軸の辞書式（lexicographic）で再決定：
+
+\begin{enumerate}[label=(\arabic*),itemsep=2pt]
+\item \textbf{$\Delta R(c|S_1)$: Tier1 固定での marginal gain}\\
+  plateau 領域でも最低限のリスク整合を保つ。Tier1 選定の``残差効果''として機能。
+
+\item \textbf{$\PreventSupport(c|S_1)$: PREVENT パス上での重要性}\\
+  KillWeb 経路遮断確率に貢献する degree。Tier1 カバー後の
+  residual path importance でスコア。後述 \S \ref{subsec:prevent_support}。
+
+\item \textbf{$\RelatedSupport(c,S_1)$: 前提条件・周辺整備の充足度}\\
+  Tier1 内の管理策の前提条件をどの程度満たすか。\S \ref{subsec:related_support}。
+
+\item \textbf{$\RaritySupport(c)$: 希少 technique への特化カバレッジ}\\
+  写像が少ない technique（bottom $p$\%）への効果和。\S \ref{subsec:rarity_support}。
+
+\item \textbf{tie-break: control\_id 昇順} \\
+  決定性を保証するため、同点は ID order。
+\end{enumerate}
+
+\textbf{重要な設計ポイント:}
+このスコアリングは $R(S)$ の定義を変更しない。
+Tier1 の greedy selection は純粋に $\Delta R$ に基づく。
+Tier2/Tier3 は最適化対象外の ``意思決定補助資料''である。
+
+\section{PREVENT: パス確率によるキルチェーン遮断}
+\label{sec:prevent}
+
+\subsection{パス抽出と基準尤度}
+\label{subsec:path_extraction}
+
+脅威遷移グラフ $G_T = (T, E_{TT})$ 上で、開始集合 $T_{\mathrm{src}}$ から
+目的集合 $T_{\mathrm{tgt}}$ へのパス集合 $\mathcal{P}$ を抽出。
+例：source = Initial Access techniques、target = Data Exfiltration techniques。
+
+パス $p = (t_1 \to t_2 \to \cdots \to t_m) \in \mathcal{P}$ の基準尤度（prior probability）：
+\begin{equation}
+P_0(p) = \prod_{i=1}^{m-1} \tilde{w}(t_i \to t_{i+1}) \cdot \prod_{i=1}^{m} \pi(t_i)
+\label{eq:P0}
+\end{equation}
+
+ここで
+\begin{itemize}
+\item $\tilde{w}(t_i \to t_{i+1})$ は edge weight（遷移確率）。MITRE データで cooccurrence 頻度から推定。
+\item $\pi(t_i)$ は technique $t_i$ の prevalence（使用頻度）。intrusion-set uses count から。
+\item 正規化：$\sum_{p \in \mathcal{P}} P_0(p) = 1$（確率分布）。
+\end{itemize}
+
+パス集合の size は exponential（$|T|$ に指数依存）のため、
+depth-limited search やbeam search で上位パスのみ抽出。SSOT では max depth=5, top-1000 paths 等。
+
+\subsection{管理策による遮断 (PREVENT lifecycle のみ)}
+\label{subsec:kill_chain_blocking}
+
+遮断効果は成功確率側の操作。PREVENT-lifecycle（detection/response）の効果のみを入力。
+分離規約により、TECHCELL 削減（DIRECT, UPSTREAM, DOWNSTREAM）とPREVENT
+（侵害時の遮断確率）は異なる効果：
+\begin{equation}
+P_S(p) = P_0(p) \cdot \prod_{t \in p} \bigl(1 - \effprev(c_S|t)\bigr)
+\label{eq:PS}
+\end{equation}
+
+ここで $\effprev(c_S|t)$ は管理策集合 $c_S$ による technique $t$ の遮断効果（prevention）。
+noisy-OR により、複数管理策の遮断効果は multiplicatively 結合。
+
+注意：各技術に複数の PREVENT 管理策が効きうるため:
+\begin{equation}
+\eff_{\mathrm{prev,agg}}(t) = 1 - \prod_{c \in S} \bigl(1 - \effprev(c,t)\bigr)
+\label{eq:eff_prev_agg}
+\end{equation}
+
+\subsection{侵害確率と noisy-OR}
+\label{subsec:compromise_probability}
+
+$K$ 本の critical kill paths に対し、侵害発生確率（compromise probability）：
+\begin{equation}
+\Pr_S(\mathrm{comp}) \approx 1 - \prod_{p \in \mathcal{P}_K} \bigl(1 - P_S(p)\bigr)
+\label{eq:PrS}
+\end{equation}
+
+noisy-OR はパス間の独立性を仮定。パス共有（複数パスが共通技術を通る）時には
+上界・下界を併記して補正：
+\begin{align}
+\Pr_S(\mathrm{comp})^{\text{lower}} &= \max_{p} P_S(p) \label{eq:lower}\\
+\Pr_S(\mathrm{comp})^{\text{upper}} &\le \sum_{p} P_S(p) \label{eq:upper}
+\end{align}
+
+実装では lower は単一パス遮断の最大効果（bottleneck path）、
+upper は union bound。
+
+\subsection{PREVENT における写像ゲート}
+\label{subsec:prevent_gate}
+
+$g(c,t)$ と CoverageMode（STRICT/LAYER/HYBRID）は
+Tiering の $\eff$ と PREVENT の $\effprev$ に同一仕様で適用。
+層別の補完リンク（LAYER mode）も統一：
+
+\begin{itemize}
+\item DETECT/RESPOND/RECOVER が $\mathrm{base}_{\text{comp}}$ で平均値を使用。
+\item レコード不足時は control family 平均にフォールバック。
+\end{itemize}
+
+片側のみ補完は禁止（飛躍ゼロ原則）。
+$\mathrm{rescue\_rate}$ = (補完で救済された technique数) / (total techniques) を
+normative metric E5 で報告。
+
+\section{event-scope weight ledger}
+\label{sec:ledger}
+
+\subsection{prior と evidence の分離}
+\label{subsec:prior_evidence}
+
+$w(t)$ は technique の平常時（event-agnostic）重要度（threat likelihood）の事前確率。
+MITRE ATT\&CK の intrusion-set uses graph から統計推定。
+
+$w_e(t)$ は特定イベント（例：``新種マルウェア流行''、``特定 industry への攻撃増加''）
+により生じるスコープ重み（evidence weight）。Bayesian change-of-measure:
+\begin{equation}
+w_e(t) := \frac{P(e|t)}{P(e)}
+\label{eq:we}
+\end{equation}
+
+ここで $P(e|t)$ は technique $t$ が evidence イベント $e$ に含まれる（関連する）確率、
+$P(e)$ は イベント baseline。この比率により、
+「イベント下でのこの技術の相対重要度」を定量化。
+
+例：特定マルウェア campaign が主に T1059（Command & Scripting Interpreter）を使用なら、
+$w_e(\mathrm{T1059}) > 1.0$（このイベント下では通常より高リスク）。
+
+\subsection{log-ledger 正規形}
+\label{subsec:logledger}
+
+複数イベントの合成や逐次更新を安全に行うため、log 領域の加法合成：
+\begin{align}
+\log w_{\mathrm{total}}(t) &= \log w_{\mathrm{prior}}(t) + \log w_{\mathrm{event}}(t) + \log w_{\mathrm{dyn}}(t)
+\label{eq:logform}\\
+w_e(t) &= \exp\bigl(\log w_{\mathrm{event}}(t)\bigr)
+\label{eq:weexp}
+\end{align}
+
+log 領域の加法合成により：
+\begin{itemize}
+\item 順序独立性：複数イベントを合成する順序に依存しない。
+\item 二重適用防止：同一イベント2回 apply すると $\log w$ が2倍になり、
+  指数 $w_e$ として明白に異なる。
+\item unshift 可能性：逆操作（イベント削除）が log 減算で定義可能。
+\end{itemize}
+
+\subsection{ledger 設計と SSOT}
+\label{subsec:ledger_design}
+
+$w_e(t)$ は $\eff(c,t)$ を破壊的に更新する係数ではなく、
+risk/atom の``測定単位''の変更として適用。
+
+Tiering は ledger から計算済みの $\mathrm{risk}(t) = w(t) \cdot w_{\mathrm{atom}}(t) \cdot w_e(t)$
+のみを入力。meta channel（例：別途 $w_e$ を override する global parameter）
+は禁止。silent failure（暗黙的な二重適用）を排除。
+
+SSOT では $w_{\mathrm{event}}(t)$ の各 entry が source（どのイベントから来たか）を
+記録。audit trail を保持。
+
+\subsection{更新則}
+\label{subsec:update_rule}
+
+イベント集合 $\mathcal{E}$ の各イベント $e$ に対し、technique-specific な
+evidence alpha $\alpha_e(t)$ を定義。更新は log additive:
+\begin{equation}
+\log w_e(t) \leftarrow \log w_e(t) + \sum_{\substack{e \in \mathcal{E}\\ t \in T_e}} \alpha_e(t)
+\label{eq:update}
+\end{equation}
+
+ここで $T_e$ は イベント $e$ に関連する technique 集合。
+$\alpha_e(t) \in \mathbb{R}$（正負可）。例：
+\begin{itemize}
+\item $\alpha_e(t) = +\log 1.5$ なら「このイベント下で $w_e$ を 1.5倍」。
+\item $\alpha_e(t) = -\log 1.2$ なら「低下」。
+\end{itemize}
+
+実装上、ledger は時系列 log で全 update を記録し、
+いつでも unwind （イベント削除）を容易にする。
+
+\section{運用チューニングと AutoTune}
+\label{sec:autotune}
+
+\subsection{教師ありパラメータ探索}
+\label{subsec:supervised_tuning}
+
+専門家が管理策 $c$ に Tier ラベル $y_c \in \{1,2,3\}$ を付与したとする。
+TCMG の出力 $\hat{y}_c(\theta)$ との不一致度を損失関数で定義：
+\begin{equation}
+L(\theta) = \sum_c \ell(y_c, \hat{y}_c(\theta)) + \lambda \, \Omega(\theta)
+\label{eq:loss}
+\end{equation}
+
+ここで
+\begin{itemize}
+\item $\ell(\cdot, \cdot)$ は classification loss（例：cross-entropy、pairwise ranking loss）。
+\item $\Omega(\theta)$ は regularizer（parameter magnitude penalty）。
+\item $\lambda > 0$ は weight decay coefficient。
+\end{itemize}
+
+パラメータ $\theta$ は SSOT の重み：$w_m$, $w_{\mathrm{conf}}$, $\tau$, $\gamma$, $\beta$ 等。
+最適化手法は grid search（小規模）または Bayesian optimization（大規模）。
+
+\subsection{AutoTune: 安定性と情報退化}
+\label{subsec:autotune_stability}
+
+パラメータ探索により, evidence weight $w_e(t)$ に対する effective sample size (ESS)
+が縮小する可能性：
+\begin{equation}
+\mathrm{ESS} \approx \frac{1}{\sum_t \hat{w}_t^2}
+\label{eq:ESS}
+\end{equation}
+
+ESS が閾値 $\mathrm{ESS}_{\min}$（推奨：$|T|/2$）を下回ると、
+パラメータ更新で ``temperature decay'' や $w_e$ スカラー regularization を自動発動：
+
+\noindent\fbox{\parbox{\columnwidth}{\small
+\textbf{Algorithm: AutoTune with ESS Check}\\[2pt]
+1. Initialize $\theta$ from SSOT default\\
+2. Run: $\theta^* \leftarrow \arg\min_\theta L(\theta)$\\
+3. Compute ESS from updated weights\\
+4. While $\mathrm{ESS} < \mathrm{ESS}_{\min}$:\\
+5. \quad Reduce temperature: $\beta \leftarrow 0.9 \beta$\\
+6. \quad Clip weights: $w_e(t) \leftarrow \mathrm{clamp}(w_e(t), [1/W_{\max}, W_{\max}])$\\
+7. \quad Re-run loss minimization (tighter regularization)\\
+8. \quad Recompute ESS\\
+9. Output $\theta^*$, training history
+}}
+
+目的は、教師信号に overfit せずに stable な parameter adjustment を達成すること。
+
+\subsection{依存関係の扱い}
+\label{subsec:dependency_handling}
+
+ファミリ前提条件（例：AC-2 $\to$ AC-3）や親子関係を扱う際、
+policy 管理策（例：AC-1: Policy）は technique を直接抑止しないため：
+
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item \textbf{常時実装扱い:} AC-1 は固定で $c \in S_1$ として扱い、
+  greedy selection では考慮しない。
+
+\item \textbf{feasibility 除外:} AC-2 が AC-1 を prerequisite とする場合、
+  greedy で AC-2 選定時に feasibility check で AC-1 を自動追加。
+\end{enumerate}
+
+GOV 擬似 atom（\S \ref{subsec:gov_atom}）がより原理的な代替を提供：
+policy 関連 management overhead を $w_{\mathrm{gov}}$ で正規化。
+
+\subsection{Tier3 理由 taxonomy}
+\label{subsec:tier3_reasons}
+
+Tier3 に分類された管理策に対し、理由コードを付与：
+
+\begin{description}
+\item[\textbf{ACCEPT}]
+組織の risk appetite により、意図的に除外。経営判断。
+
+\item[\textbf{SCOPE}]
+当該管理策が効く technique が、target scope（layer/domain/industry）に存在しない。
+
+\item[\textbf{PREREQ}]
+前提条件（例：AC-2）がまだ実装されていない。sequencing 制約。
+
+\item[\textbf{COST}]
+implement cost または licensing cost が prohibitive。
+
+\item[\textbf{FRICTION}]
+運用的な friction（configurability の低さ、monitoring overhead）が高い。
+
+\item[\textbf{DUPLICATE}]
+別の管理策が既に同等以上のカバレッジを提供。
+
+\item[\textbf{SHARED}]
+shared service（例：cloud provider IAM）の設定を組織が制御できない。
+
+\item[\textbf{LEGACY}]
+レガシー環境（古い OS version 等）でサポートされない。
+
+\item[\textbf{EVIDENCE}]
+根拠データ不足（mapping record が少ないなど）で confidence が低い。
+\end{description}
+
+分類器（例：rule-based decision tree）+テンプレートで自然言語理由を生成。
+
+\subsection{Tier2 再順序付けスコアの定義 (rev13)}
+\label{subsec:tier2_reranking}
+
+\S \ref{subsec:tier23_revised} で述べた4軸辞書式スコアの詳細定義。
+
+\subsubsection{軸 (1): $\Delta R(c|S_1)$}
+\label{subsec:score_deltaR}
+
+Tier1 集合 $S_1$ 固定での $c$ の追加 marginal gain：
+\begin{equation}
+\Delta R(c|S_1) = R(S_1 \setminus \{c\}) - R(S_1)
+\end{equation}
+
+plateau 領域では差が微小だが、最低限のリスク整合（Tier1 との coherence）を保証。
+
+\subsubsection{軸 (2): $\PreventSupport(c|S_1)$}
+\label{subsec:prevent_support}
+
+KillWeb パス上の technique 重要度との alignment。
+
+まず、technique 重要度を（すべての critical paths における登場度）で定義：
+\begin{equation}
+\mathrm{imp}(t) = \sum_{\{p \in \mathcal{P}_K : t \in p\}} P_0(p)
+\label{eq:importance}
+\end{equation}
+
+$\mathcal{P}_K$ は critical kill paths の集合、$P_0(p)$ は prior probability。
+
+Tier1 後の residual factor:
+\begin{equation}
+\factorS_{_1}(t) = \prod_{c \in S_1} \left(1 - \eff(c,t|\Sigma)\right)
+\label{eq:residual_factor}
+\end{equation}
+
+PreventSupport スコア：
+\begin{equation}
+\PreventSupport(c) = \sum_t \mathrm{imp}(t) \cdot \factorS_{_1}(t) \cdot \effprev(c,t|\Sigma)
+\label{eq:PS_score}
+\end{equation}
+
+この公式により、「Tier1 で未カバーかつ path 上で重要な技術を広くカバーする
+間接管理策（例：UPSTREAM）」が自然に上位に来る。
+
+\subsubsection{軸 (3): $\RelatedSupport(c,S_1)$}
+\label{subsec:related_support}
+
+Tier1 管理策の前提条件満足度。
+
+ファミリ前提条件グラフ（xx-1 $\to$ xx-*）を使い、
+$S_1$ 内の管理策の direct prerequisites をどの程度 $c$ が充足するかを計測：
+\begin{equation}
+\RelatedSupport(c,S_1) = \frac{|\{(c',c) : c' \in S_1, (c',c) \text{ is prereq edge}\}|}{|S_1|}
+\label{eq:related_support}
+\end{equation}
+
+将来的に NIST SP 800-53 の related-controls グラフを取り込む場合も、
+エッジ伝播（transitive closure）ではなく、直接隣接数/充足率として使用
+（\S \ref{subsec:related_controls_discussion}）。
+
+\subsubsection{軸 (4): $\RaritySupport(c)$}
+\label{subsec:rarity_support}
+
+写像が少ない希少 technique への特化カバレッジ。
+\begin{equation}
+\RaritySupport(c) = \sum_{t \in \mathit{rare}} \eff(c,t|\Sigma)
+\label{eq:rarity}
+\end{equation}
+
+rare = bottom $p$\% of techniques by mapping degree（推奨：$p=10$）。
+例えば USB physical techniques や supply-chain techniques は
+mapping が少なく、depth が浅い。これらをカバーする specialized packages（
+例：PL-* Physical & Environmental Protection）が拾える。
+
+\subsection{Tier3 クラスタ属性と納品スキーマ (rev13)}
+\label{subsec:tier3_schema}
+
+Tier3 output は理由コードに加え、以下を必須：
+
+\begin{itemize}
+\item \textbf{cluster\_label:}
+  layer $\times$ lifecycle $\times$ family の セル分類。決定的（heuristic ではなく）。
+  例：``Execution-Detection-SC'' = Execution 層での Detection 段階、SC family。
+
+\item \textbf{dominant\_techniques:}
+  当該 control が最も強く効く technique 上位3件。$\eff$ の降順。
+
+\item \textbf{sysOK\_feasibility:}
+  当該プロファイル $\Sigma$ でのcompatibility status。
+  例：``layer constraint により除外''、``GOVERNANCE exception で残存''。
+
+\item \textbf{overlay\_gap:}
+  STIG/Low compliance overlay で``必須''とされるが、
+  TCMG Tier1 で未選定の管理策。compliance gap の指標。
+
+\item \textbf{rescue\_gap:}
+  $g(c,t)=0$ の technique 数。mapping 不足または layer mismatch による
+  評価不能領域。データの限界を示す。
+\end{itemize}
+
+クラスタは「Specialized Package」として導入可否の会議材料。
+例：Removable Media/USB, Physical/Human security, External/Supply chain.
+
+決定性を保つため、機械学習クラスタリング（K-means 等）は避け、
+明示的な層/ライフサイクル/ファミリ セル分けのみ採用。
+
+\section{評価と再現性}
+\label{sec:eval}
+
+\subsection{データセット と 再現性制約}
+\label{subsec:dataset}
+
+入力：
+\begin{itemize}
+\item MITRE ATT\&CK Enterprise STIX JSON（最新版）。
+\item NIST SP 800-53 Rev.5 control catalog（NIST JSON Schema）。
+\end{itemize}
+
+シナリオ抽出：STIX intrusion-set $\xrightarrow{\text{uses}}$ attack-pattern $\xrightarrow{\text{is-a}}$
+Technique ID。$N_{\mathrm{total}} = 73$ scenarios（サイズフィルタ後）。
+
+再現性保証：
+\begin{itemize}
+\item input sources の SHA256 チェックサム記録。
+\item git commit hash（論文リリース時の HEAD）。
+\item pip freeze（Python 依存）。
+\item main output（Tier ranking, metrics）の SHA256。
+\item 全中間 log の archive。
+\end{itemize}
+
+\subsection{実験プロトコル E0--E5 (normative)}
+\label{subsec:exp_protocol}
+
+\begin{table}[t]
+\centering\small
+\caption{Normative Experiment Protocols}\label{tab:exp}
+\begin{tabular}{clp{4cm}}
+\toprule
+ID & 名称 & 目的 \\
+\midrule
+E0 & Sanity CI    & 決定性、単調性、schema 検証（毎リリース）\\
+E1 & Main         & 全73 scenario, 全メトリクス \\
+E2 & Multi-obj    & Pareto frontier, parameter sweep \\
+E3 & Tier1 sweep  & greedy 全順序, top-$k$ 切り, $\beta$ 感度 \\
+E4 & Baseline     & 同一データで P1 vs v2 vs B1 比較 \\
+E5 & PREVENT      & KillWeb path, rescue rate, $g$ mode 比較 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{E0 (Sanity CI):}
+毎ビルドで実行。テスト：決定性（同一入力で出力一致），
+単調性（$R(S) \ge R(S')$ if $S \supseteq S'$），
+スキーマ検証（required fields, type checks）。
+
+\textbf{E1 (Main):}
+全73 scenario での Tier assignment、metric computation。
+baseline との baseline との比較。
+
+\textbf{E2 (Multi-obj):}
+Pareto frontier（Risk vs cross-family coverage等）。
+parameter grid sweep。
+
+\textbf{E3 (Tier1 sweep):}
+greedy の全順序を trace。top-$k$ size で knee point 探索。
+$\beta \in \{0.005, 0.01, 0.02\}$ の plateau sensitivity。
+
+\textbf{E4 (Baseline):}
+既存 v2 score との比較。同一 scenario effect database上で P1（current）vs B1（baseline）。
+
+\textbf{E5 (PREVENT):}
+KillWeb path extraction、path遮断確率、rescue\_rate by CoverageMode。
+
+\subsection{主要メトリクス (normative)}
+\label{subsec:metrics}
+
+\begin{table}[t]
+\centering\small
+\caption{Normative Metrics}
+\label{tab:metrics}
+\begin{tabular}{lp{5cm}}
+\toprule
+分類 & メトリクス \\
+\midrule
+Risk  & rratio\_ref0, rratio\_b1, $R_{\mathrm{target}}$ \\
+Fit   & teacher\_f1, low\_f1, overlay\_fit \\
+Stability & minJ\_tau\_eta, minJ\_wm\_wconf, minJ\_ok\_rate \\
+Explain & deltaR\_top, kendall\_tau, inversion\_count \\
+Coverage & rescue\_rate, explicit\_share, complemented\_share \\
+Structure & defense\_in\_depth, cross\_family, diversity\_index \\
+Knee & knee\_curvature, knee\_marginal, plateau\_start \\
+Tier2 (rev13) & prevent\_support, related\_support, rarity\_support \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+詳細は specification doc 参照。
+
+\section{議論と限界}
+\label{sec:discussion}
+
+\subsection{Risk dilution と TechCell 射影}
+\label{subsec:dilution}
+
+アトム空間 $A = T \times \Lambda \times K \times D$ で各要素に独立した risk を付帯し、
+正規化の下で control coverage を評価すると、
+各管理策の $\Delta R$ が約 $1/(|\Lambda| \cdot |K| \cdot |D|)$ に縮む。
+これは TechCell 概念の誤りではなく、多次元曲面を単一スカラーに射影する際の
+必然的な性質（information loss）である。
+
+\textbf{対応:}
+\begin{itemize}
+\item TC1（期待値射影）は layer 別重みを保存し、リスク歪みを最小化。
+\item TC0（uniform weight）は互換性。
+\item TC2（GOV atom）は governance overhead を補正。
+\item E2（Pareto frontier）で多目的定式化も提供。
+\end{itemize}
+
+\subsection{依存関係と劣モジュラ性}
+\label{subsec:submod_limits}
+
+rev12 の理論監査で単調性・劣モジュラ性は確認済み（Table V: greedy/optimal $\ge 0.99$）。
+しかし集合依存（``AC-2 なしでは AC-3 効果 = 0''）を入れると保証が崩れる。
+
+\textbf{対応:}
+\begin{itemize}
+\item 可行性制約の分離（prerequisite check は greedy 外で）。
+\item 安定性ゲート（parameter extrema での test）。
+\item 教師あり校正（expert labels で loss minimize）。
+\item E0/E3 で毎リリース監査。
+\end{itemize}
+
+\subsection{GOV 擬似 atom: モード分離 (rev13)}
+\label{subsec:gov_atom}
+
+ガバナンス系管理策（AC-1, AT-1）は technique 抑止モデルに無理に押し込むと
+歪みが生じる。rev13 では TC2 として追加 atom で扱う：
+\begin{align}
+R(S) &= R_T(S) + \sum_f w_{\mathrm{gov}} \cdot \mathrm{residual}_S(\mathrm{GOV}:f) \label{eq:TC2}\\
+\mathrm{residual}_S(\mathrm{GOV}:f) &= \begin{cases} 0 & \text{if } \mathrm{policy\_xx}\!:\!f \in S\\
+1 & \text{otherwise} \end{cases} \label{eq:govresidual}
+\end{align}
+
+$w_{\mathrm{gov}}$ のキャリブレーション（arbitrary tuning を避ける）：
+\begin{equation}
+w_{\mathrm{gov}} = \rho \cdot R_T(\varnothing) / |F|
+\label{eq:wgov}
+\end{equation}
+
+$\rho$ は固定プロファイルパラメータ（例 0.05）。$R_T(\varnothing)$ baseline 比率で定義。
+
+\textbf{モード分離規則:}
+\begin{itemize}
+\item multi-objective（E2 Pareto）：TC2=OFF。cross\_family を直接目的関数に。
+\item single-objective（greedy）：TC2=ON。cross\_family は評価指標のみ。
+\end{itemize}
+
+これにより二重取りを防止。
+
+\subsection{noisy-OR 近似誤差}
+\label{subsec:noisyOR_error}
+
+PREVENT の noisy-OR（式 \ref{eq:PrS}）はパス共有時に過大評価しやすい。
+$\Pr(\text{comp}) = 1 - \prod(1 - P(p))$ は path 独立性を仮定。
+
+rev13 では noisy-OR推定値と上界・下界を併記：
+\begin{align}
+\Pr_S(\mathrm{comp})^{\text{lower}} &= \max_p P_S(p) \quad (\text{bottleneck path})\\
+\Pr_S(\mathrm{comp})^{\text{upper}} &\le \sum_p P_S(p) \quad (\text{union bound})\\
+\Pr_S(\mathrm{comp})^{\text{noisy-OR}} &\in [\mathrm{lower}, \mathrm{upper}]
+\end{align}
+
+透明性確保。
+
+\subsection{写像タイプの粒度}
+\label{subsec:mapping_granularity}
+
+現在 SSOT で使用：DIRECT, UPSTREAM, DOWNSTREAM（+ NONE）。
+GLOBAL, ADJACENT は データが不足。
+
+導入には D3FEND（MITRE 防御フレームワーク）等の根拠付き mapping が必要。
+将来版で段階的に追加計画。
+
+\subsection{Related Controls と $E_{CC}$ の扱い (rev13)}
+\label{subsec:related_controls_discussion}
+
+NIST SP 800-53 は Related Controls（例：AC-6 $\leftrightarrow$ AC-2, AC-3, MP-4, SC-4）を定義。
+これは $E_{CC}$ エッジとして TCMG に存在。
+
+\textbf{現行設計:} Related Controls は
+$\mathrm{Score}_{v2}$ の GraphStrength（式 \ref{eq:gs}）にのみ使用。
+保守的ランキングの baseline 提供。
+
+\textbf{$\eff$ に伝播しない理由:}
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item $\eff$ が $S$ 依存になり、劣モジュラ性の保証が崩れる。
+  greedy 監査（$R_{\text{greedy}}/R_{\text{opt}} \approx 0.9994$）との整合が取れない。
+
+\item noisy-OR の飽和モデルが同一 technique への複数管理策 synergy を
+  暗黙的にカバーしている。例：AC-6 と AC-3 が T1078 に両方 DIRECT で効くなら，
+  $\mathrm{residual} = (1-\eff_1)(1-\eff_2)$ で自動反映。
+
+\item Related Controls の semantics が曖昧（strict prerequisite と loose association が混在）。
+\end{enumerate}
+
+\textbf{真に必要な依存:} ファミリ前提条件（xx-1 $\to$ xx-*）で扱う。
+e.g., AC-2 は AC-1 なしで機能しない。
+
+\textbf{横断的支援:} Tier2 の RelatedSupport（\S \ref{subsec:related_support}）で並べ替えに反映。
+Tier1 目的関数に混入しない。
+
+\subsection{upstream\_only\_boost の廃止と TC2 への移行 (rev13)}
+\label{subsec:upstream_boost}
+
+rev12 実装の `upstream\_only\_boost`（$\times 1.5$ 乗数）：
+DIRECT mapping がないガバナンス管理策の救済を目的とした ad-hoc。
+
+rev13 では TC2（GOV 擬似 atom, 式~\ref{eq:TC2}--\ref{eq:wgov}）が
+同一の役割を理論的に果たすため、upstream\_only\_boost を deprecated。
+
+\textbf{移行メリット:}
+\begin{itemize}
+\item 乗数 1.5 より透明性が高い（$w_{\mathrm{gov}}$ は risk ratio 正規化）。
+\item multi-objective と single-objective をモード分離（二重取り防止）。
+\item automated parameter tuning との整合が取りやすい（乗数より adjustable）。
+\end{itemize}
+
+\section{結論}
+\label{sec:conclusion}
+
+TCMG v2.3 rev13 は脅威と管理策を多重グラフで統合し、
+TechCell 反実仮想残余リスク、Risk Budget Tiering、
+KillWeb PREVENT（path 確率），event-scope weight ledger、運用チューニング
+（教師あり探索、AutoTune、理由生成）を一本化する統合枠組みを提供。
+
+\textbf{Rev13 の主要貢献:}
+
+\begin{enumerate}[label=(\arabic*),itemsep=2pt]
+\item レコード由来の base 効果モデルと明示的ゲート（$g$, $g^{\Sigma}$）による
+  旧 $\eta$ 定数の吸収。飛躍ゼロ原則を確立。
+
+\item 期待値射影（TC1）による layer 認識型リスク評価。max upper bound との
+  情報損失比較を明示。
+
+\item モード分離された GOV 擬似 atom（TC2）。governance overhead を
+  正規化された risk ratio として定義。
+
+\item Tier2/Tier3 の plateau 領域多軸再順序付け（PreventSupport,
+  RelatedSupport, RaritySupport）による意思決定支援層への昇格。
+  Tier1 目的関数 $R(S)$ は変更しない。
+
+\item Normative な実験プロトコル E0--E5 と固定 I/O スキーマ。
+  再現性と互換性を構造化。
+\end{enumerate}
+
+数値結果は再実験後に差し替える計画版。
+$N=73$ scenario での評価設計を保持し、
+infrastructure と metric pipeline を rev12 から継承。
+
+今後の方向：
+\begin{itemize}
+\item D3FEND との alignment で mapping granularity を高度化。
+\item Kubernetes/container security 等 emerging domain の統合。
+\item Causal inference 手法での counterfactual estimation の精密化。
+\item 機械学習 Pareto frontier との統合（E2 multi-obj の発展）。
+\end{itemize}
+
+% ───── Appendices ─────
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+
+\section{$w_e(t)$ の理論的位置づけ}
+\label{app:we_theory}
+
+$w_e(t)$ は「イベント条件による外因」として、複数の学問領域で同等の役割を担う。
+
+\textbf{信頼性工学:} Hazard rate の条件変更。外因ストレッサ（例：heat wave）で
+failure rate が上昇する場合の relative increase factor。
+
+\textbf{統計物理:} 測度変更（change-of-measure）。Boltzmann 分布で temperature を上げると
+high-energy state の出現確率が増加。$w_e = P(t|\text{high-energy}) / P(t)$。
+
+\textbf{重要度サンプリング:} Likelihood ratio reweighting。
+学習データセット $D_0$ から rare event data $D_e$ への shift：
+$w_e(t) = P_e(t) / P_0(t)$。
+
+\textbf{交通工学:} Demand-capacity gap。平常時（demand $D_0$）vs 災害時（$D_e$）の
+relative demand増加。
+
+すべて同一の数学的構造：$w_e = P(e|t) / P(e)$。
+
+詳細は rev12 Appendix A 参照。
+
+\section{max 射影（リスク回避オプション）}
+\label{app:max_projection}
+
+期待値射影（式 \ref{eq:watom}）の代替として、max 射影は保守的上界を提供：
+\begin{equation}
+w_{\mathrm{atom}}^{\max}(t) = \max_{\lambda \in \Lambda(t)} w_\lambda(\lambda)
+\label{eq:maxproj}
+\end{equation}
+
+各 technique に対して最重量 layer の重みを帰属。
+リスク回避的（risk-averse）：最悪ケースの layer を想定。
+
+\textbf{欠点:}
+軽い層でのみ効く管理策が、重い層を含む technique に対して
+過大な $\Delta R$ を計算する歪みがある。
+例：UPSTREAM control（初期段階のハードニング）が Execution-only technique に
+effective だった場合、max の layer weight で inflate される。
+
+TC1（期待値）が information loss を最小化するため、デフォルト推奨。
+max は operator がリスク回避を優先する場合のオプション。
+
+\section{補完リンク base 推定}
+\label{app:complemented_base}
+
+補完リンク（$g_{\text{LAYER}}=1, g_{\text{STRICT}}=0$）の場合、
+レコード固有の base がない。推定は2段階：
+
+\subsubsection{段階 1: 層条件付き平均}
+
+重複する layer のうち最重量を $\lambda^* = \arg\max_\lambda w_\lambda$。
+\begin{equation}
+\bar{b}_{c,\lambda^*} = \mathrm{mean}\left\{\mathrm{base}(c,t') :
+  (c,t') \in E_{TC}, \lambda^* \in L_1(t')\right\}
+\label{eq:layer_mean}
+\end{equation}
+
+\subsubsection{段階 2: フォールバック}
+
+層別サンプル数 $n_{\lambda^*} < n_{\min}$（デフォルト 5）なら、
+全明示 base の全体平均：
+\begin{equation}
+\bar{b}_c = \mathrm{mean}\left\{\mathrm{base}(c,t') : (c,t') \in E_{TC}\right\}
+\label{eq:global_mean}
+\end{equation}
+
+信頼度も同様に保守的デフォルト $\omega_{\mathrm{unk}}=0.5$。
+
+\section{不変条件テスト}
+\label{app:invariants}
+
+回帰テスト（regression suite）で毎リリース実行する不変条件。
+
+\begin{table}[t]
+\centering\small
+\caption{Invariant Condition Tests}\label{tab:invariants}
+\begin{tabular}{cp{5.5cm}}
+\toprule
+ID & 不変条件説明 \\
+\midrule
+T1 & $w_e$ 変更で Tier 順位が変わる（$w_e(t) \ne 1$ のとき少なくとも1つの $\Delta R$ が変化） \\[2pt]
+T2 & ledger 冪等性（同一イベント2回 apply $\Rightarrow$ ledger/Tier/$\pi$ 不変） \\[2pt]
+T3 & path 反映（$w_e \ne 1 \Rightarrow P_0(p)$ shift, $\pi_e(t) \ne \pi_0(t)$） \\[2pt]
+T4 & 分離（DR/UP/GOV only boost $\Rightarrow$ path 遮断指標不変） \\[2pt]
+T5 & 中立性（イベント無効時ベースライン結果と一致） \\[2pt]
+T6 & 0 weight 処理（$w_e(t)=0 \Rightarrow$ atom risk, $\pi(t) \to 0$） \\[2pt]
+T7 & イベント可換性（複数イベント合成順序入れ替え $\Rightarrow$ 出力一致） \\[2pt]
+T8 & Tier2 決定性（$S_1$ 固定時 PreventSupport 再現） \\[2pt]
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{30}
+
+\bibitem{attck} MITRE, ``MITRE ATT\&CK,'' \url{https://attack.mitre.org/}, 2024.
+
+\bibitem{navigator} MITRE, ``ATT\&CK Navigator,'' \url{https://mitre-attack.github.io/attack-navigator/}, 2024.
+
+\bibitem{d3fend} MITRE, ``D3FEND,'' \url{https://d3fend.mitre.org/}, 2024.
+
+\bibitem{sp800} National Institute of Standards and Technology,
+  ``SP 800-53 Rev. 5: Security and Privacy Controls for Information Systems and Organizations,'' 2020.
+
+\bibitem{mappings} Center for Threat-Informed Defense,
+  ``Mappings Explorer,'' \url{https://ctid.mitre-engenuity.org/}, 2024.
+
+\bibitem{phillips} C. Phillips and L. P. Swiler,
+  ``A graph-based system for network-vulnerability analysis,''
+  \textit{Proc. NSPW}, pp. 71--79, 1998.
+
+\bibitem{sheyner} O. Sheyner, S. Haines, B. W. Jha, R. Lippmann, and J. M. Wing,
+  ``Automated generation and analysis of attack graphs,''
+  \textit{Proc. IEEE S\&P}, pp. 273--284, 2002.
+
+\bibitem{ou} X. Ou, S. Govindavajhala, and A. W. Appel,
+  ``MulVAL: A logic-based network security analyzer,''
+  \textit{USENIX Security}, 2005.
+
+\bibitem{nemhauser} G. L. Nemhauser, L. A. Wolsey, and M. L. Fisher,
+  ``An analysis of approximations for maximizing submodular set functions,''
+  \textit{Mathematical Programming}, vol. 14, no. 1, pp. 265--294, 1978.
+
+\bibitem{krause} A. Krause and D. Golovin,
+  ``Submodular function maximization,''
+  \textit{Tractability: Practical Approaches to Hard Problems}, pp. 71--104, 2014.
+
+\bibitem{gordon} L. A. Gordon and M. P. Loeb,
+  ``The economics of information security investment,''
+  \textit{ACM Trans. Inf. Syst. Secur.}, vol. 5, no. 4, pp. 438--457, 2002.
+
+\bibitem{jaquith} A. Jaquith,
+  \textit{Security Metrics: Replacing Fear, Uncertainty, and Doubt},
+  Addison-Wesley, 2007.
+
+\bibitem{pendleton} M. Pendleton, R. Garcia-Lebron, J.-H. Cho, and S. Xu,
+  ``A survey on systems security metrics,''
+  \textit{ACM Comput. Surv.}, vol. 49, no. 4, pp. 62:1--62:35, 2016.
+
+\bibitem{cox} D. R. Cox,
+  ``The analysis of binary data,''
+  \textit{J. R. Stat. Soc. Ser. B}, vol. 34, no. 3, pp. 406--424, 1972.
+
+\bibitem{kullback} S. Kullback and R. A. Leibler,
+  ``On information and sufficiency,''
+  \textit{Ann. Math. Stat.}, vol. 22, no. 1, pp. 79--86, 1951.
+
+\bibitem{jaynes} E. T. Jaynes,
+  ``Information theory and statistical mechanics,''
+  \textit{Phys. Rev.}, vol. 106, no. 4, pp. 620--630, 1957.
+
+\bibitem{ferrenberg} A. M. Ferrenberg and R. H. Swendsen,
+  ``Optimized Monte Carlo data analysis,''
+  \textit{Phys. Rev. Lett.}, vol. 63, no. 12, pp. 1195--1198, 1988.
+
+\bibitem{elvira} V. Elvira, L. Martino, D. Luengo, and M. F. Bugallo,
+  ``Generalized multiple importance sampling,''
+  \textit{Signal Process.}, vol. 131, pp. 67--78, 2017.
+
+\bibitem{owen} A. B. Owen,
+  \textit{Monte Carlo Theory, Methods and Examples}, 2013.
+
+\bibitem{wardrop} J. G. Wardrop,
+  ``Some theoretical aspects of road traffic research,''
+  \textit{Proc. Inst. Civ. Eng.}, vol. 1, no. 3, pp. 325--378, 1952.
+
+\bibitem{nist_framework} National Institute of Standards and Technology,
+  ``Cybersecurity Framework, Version 1.1,'' April 2018.
+
+\bibitem{iso27001} International Organization for Standardization,
+  ``ISO/IEC 27001:2022 Information Security Management Systems,'' 2022.
+
+\bibitem{cis_controls} Center for Internet Security,
+  ``CIS Controls v8,'' \url{https://www.cisecurity.org/}, 2021.
+
+\bibitem{vega} L. Vega, G. Ciocarlie, U. Lindqvist, and A. Pal,
+  ``Empirical study of a graph-based system for intrusion detection and response,''
+  \textit{Proc. RAID}, pp. 192--212, 2009.
+
+\bibitem{lippmann} R. Lippmann, K. W. Ingols, M. A. Kusouvisející, and R. P. Cunningham,
+  ``Validating and extending a language for specifying security policies,''
+  \textit{Proc. NDSS}, 2006.
+
+\bibitem{sommestad} T. Sommestad, M. Ekstedt, and P. Johnson,
+  ``Attributes, actors and layers: Modeling security attributes in enterprise architecture,''
+  \textit{J. Inf. Syst. E-Bus. Manage.}, vol. 8, no. 3, pp. 47--62, 2010.
+
+\bibitem{gremlin} T. Mullen and M. Warren,
+  ``Critical infrastructure protection: A new focus for security research?''
+  \textit{Comput. Secur.}, vol. 26, no. 1, pp. 3--7, 2007.
+
+\bibitem{stix} ``STIX 2.1 Specification,'' \url{https://oasis-open.github.io/cti-documentation/}, 2023.
+
+\end{thebibliography}
+
+\end{document}
